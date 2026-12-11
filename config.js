@@ -6,7 +6,7 @@ window.PROFILE_CONFIG = {
   tagline: "Phát triển web, phần mềm & thiết kế giao diện.",
   statusText: "Sẵn sàng trao đổi công việc",
   statusColor: "#3e6b5c",
-  bannerCaption: "tĩnh tại & chỉn chu",
+  bannerCaption: " ",
 
   // 01 · Giới thiệu (trang trọng, lịch sự, trưởng thành)
   about: [
@@ -16,7 +16,7 @@ window.PROFILE_CONFIG = {
 
   facts: [
     { label: "Khu vực", value: "Việt Nam (GMT+7)" },
-    { label: "Chuyên môn", value: "Web, Phần mềm & UI Design" },
+    { label: "Chuyên môn", value: "Web, Phần mềm & UX/UI Design" },
     { label: "Quan tâm", value: "Thiết kế hệ thống, đọc sách & trà đạo" }
   ],
 
