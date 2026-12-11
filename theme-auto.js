@@ -91,7 +91,7 @@
     const { ranked, totalChromaticWeight } = extractDominantHues(combined);
     const chromaticRatio = totalChromaticWeight / combined.length;
 
-    // Ảnh đơn sắc đen-trắng / thủy mặc thuần: mực than lạnh + đỏ triện cổ điển
+    // Ảnh đơn sắc đen-trắng / thủy mặc thuần: ruy-băng ánh ngọc trai ấm + đá quý đỏ ruby dịu
     if (!ranked.length || chromaticRatio < 0.04) {
       return {
         mode: "monochrome",
@@ -101,8 +101,8 @@
         accent: "hsl(210, 10%, 26%)",
         accentDeep: "hsl(210, 12%, 17%)",
         accentSoft: "hsla(210, 10%, 26%, 0.13)",
-        seal: "hsl(4, 52%, 44%)",
-        sealGlow: "hsla(4, 52%, 44%, 0.24)",
+        seal: "hsl(354, 48%, 46%)",
+        sealGlow: "hsla(354, 48%, 46%, 0.24)",
         stageFrom: "hsl(210, 10%, 14%)",
         stageTo: "hsl(210, 8%, 23%)",
         glassBg: "hsla(36, 12%, 96%, 0.80)",
@@ -112,6 +112,14 @@
         glassLine: "hsla(210, 10%, 20%, 0.14)",
         shadowColor: "hsla(210, 14%, 12%, 0.12)",
         pageBg: "hsl(36, 8%, 88%)",
+        ribbonLight: "hsl(352, 46%, 96%)",
+        ribbonMid: "hsl(352, 34%, 85%)",
+        ribbonDeep: "hsl(352, 28%, 71%)",
+        ribbonStroke: "hsl(352, 24%, 40%)",
+        ribbonFold: "hsl(352, 22%, 58%)",
+        ribbonJewel: "hsl(354, 54%, 48%)",
+        ribbonPearl: "hsl(352, 42%, 95%)",
+        ribbonGlow: "hsla(352, 46%, 78%, 0.55)",
       };
     }
 
@@ -149,6 +157,14 @@
       glassLine: `hsla(${h}, ${Math.min(34, Math.round(s * 0.7))}%, 26%, 0.16)`,
       shadowColor: `hsla(${h}, ${Math.min(42, Math.round(s * 0.85))}%, 14%, 0.14)`,
       pageBg: `hsl(${h}, ${Math.min(26, Math.round(s * 0.55))}%, 84%)`,
+      ribbonLight: `hsl(${h}, ${Math.min(46, s + 8)}%, 94%)`,
+      ribbonMid: `hsl(${h}, ${Math.min(40, s + 2)}%, 82%)`,
+      ribbonDeep: `hsl(${h}, ${Math.min(36, s)}%, 67%)`,
+      ribbonStroke: `hsl(${h}, ${Math.min(34, Math.round(s * 0.85))}%, 35%)`,
+      ribbonFold: `hsl(${h}, ${Math.min(30, Math.round(s * 0.7))}%, 54%)`,
+      ribbonJewel: `hsl(${sealH}, ${sealS}%, 46%)`,
+      ribbonPearl: `hsl(${h}, ${Math.min(42, s)}%, 95%)`,
+      ribbonGlow: `hsla(${h}, ${Math.min(48, s + 8)}%, 76%, 0.55)`,
     };
   }
 
@@ -172,6 +188,41 @@
     root.setProperty("--glass-line", palette.glassLine);
     root.setProperty("--shadow-color", palette.shadowColor);
     root.setProperty("--page-bg", palette.pageBg);
+    root.setProperty("--ribbon-light", palette.ribbonLight);
+    root.setProperty("--ribbon-mid", palette.ribbonMid);
+    root.setProperty("--ribbon-deep", palette.ribbonDeep);
+    root.setProperty("--ribbon-stroke", palette.ribbonStroke);
+    root.setProperty("--ribbon-fold", palette.ribbonFold);
+    root.setProperty("--ribbon-jewel", palette.ribbonJewel);
+    root.setProperty("--ribbon-pearl", palette.ribbonPearl);
+    root.setProperty("--ribbon-glow", palette.ribbonGlow);
+  }
+
+  function hexToHsl(hex) {
+    const clean = String(hex || "").trim().replace(/^#/, "");
+    if (!/^[0-9a-f]{6}$/i.test(clean)) return null;
+    const n = parseInt(clean, 16);
+    return rgbToHsl((n >> 16) & 255, (n >> 8) & 255, n & 255);
+  }
+
+  function applyCustomFrameTint(palette) {
+    const custom = window.PROFILE_CONFIG?.frameColor;
+    if (!custom || !palette) return palette;
+    const hsl = hexToHsl(custom);
+    if (!hsl) return palette;
+    const h = Math.round(hsl[0]);
+    const s = Math.round(clamp(hsl[1] * 100, 26, 62));
+    return {
+      ...palette,
+      ribbonLight: `hsl(${h}, ${Math.min(55, s + 8)}%, 95%)`,
+      ribbonMid: `hsl(${h}, ${Math.min(48, s + 2)}%, 83%)`,
+      ribbonDeep: `hsl(${h}, ${Math.min(44, s)}%, 68%)`,
+      ribbonStroke: `hsl(${h}, ${Math.min(38, Math.round(s * 0.8))}%, 36%)`,
+      ribbonFold: `hsl(${h}, ${Math.min(34, Math.round(s * 0.7))}%, 54%)`,
+      ribbonJewel: `hsl(${h}, ${Math.min(68, s + 12)}%, 46%)`,
+      ribbonPearl: `hsl(${h}, ${Math.min(48, s)}%, 95%)`,
+      ribbonGlow: `hsla(${h}, ${Math.min(54, s + 8)}%, 76%, 0.58)`,
+    };
   }
 
   function syncThemeFromImages() {
@@ -179,7 +230,7 @@
     const avatarImg = document.getElementById("avatar-img");
     const bannerSamples = sampleImage(bannerImg);
     const avatarSamples = sampleImage(avatarImg);
-    const palette = derivePalette(bannerSamples, avatarSamples);
+    const palette = applyCustomFrameTint(derivePalette(bannerSamples, avatarSamples));
     if (palette) applyPalette(palette);
     return palette;
   }

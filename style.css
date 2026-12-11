@@ -17,6 +17,14 @@
   --glass-line: rgba(38, 53, 64, 0.14);
   --shadow-color: rgba(26, 38, 46, 0.11);
   --page-bg: #e4e4e0;
+  --ribbon-light: #f4eef0;
+  --ribbon-mid: #e0ced3;
+  --ribbon-deep: #c4aab2;
+  --ribbon-stroke: #6e4e58;
+  --ribbon-fold: #9b7a84;
+  --ribbon-jewel: #a63d4a;
+  --ribbon-pearl: #faf4f6;
+  --ribbon-glow: rgba(224, 190, 198, 0.55);
   --radius-lg: 20px;
   --radius-md: 14px;
 }
@@ -53,15 +61,15 @@ body {
 /* Soft blurred lotus ink-wash background (scaled to crop letterbox bars cleanly) */
 #bg {
   position: fixed;
-  inset: -40px;
+  inset: -64px;
   z-index: -1;
   background-image:
     url("assets/bg.jpg"),
     linear-gradient(155deg, #d7dde0 0%, #eceae4 55%, #cfd7db 100%);
   background-size: cover;
   background-position: center;
-  filter: blur(16px) saturate(0.82) brightness(1.03);
-  transform: scale(1.24);
+  filter: blur(32px) saturate(0.82) brightness(1.03);
+  transform: scale(1.28);
 }
 
 .page {
@@ -179,14 +187,14 @@ body {
   display: block;
 }
 
-/* 2. Panoramic Cover + Ornamental Filigree Frame (Image 3 style) */
+/* 2. Panoramic Cover + Silk Ribbon & Pearl Frame */
 .hero-sheet {
   border-radius: var(--radius-lg);
   overflow: visible;
 }
 
 .hero-stage {
-  padding: 20px 20px 0;
+  padding: 22px 22px 0;
 }
 
 .banner-ornament-wrap {
@@ -211,60 +219,80 @@ body {
   display: block;
 }
 
-/* Luminous double silver-white border frame around banner */
+/* Shaded tinted silk double ribbon frame around banner */
 .banner-frame-ring {
   position: absolute;
   inset: -5px;
   border-radius: 29px;
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--ribbon-light);
   box-shadow:
-    0 0 14px rgba(255, 255, 255, 0.55),
-    0 4px 18px rgba(30, 44, 54, 0.14),
-    inset 0 0 0 3px rgba(61, 90, 104, 0.16),
-    inset 0 0 0 4.5px rgba(255, 255, 255, 0.88);
+    0 0 0 1px var(--ribbon-stroke),
+    0 0 14px var(--ribbon-glow),
+    0 5px 18px var(--shadow-color),
+    inset 0 0 0 2.5px var(--ribbon-mid),
+    inset 0 0 0 4.5px var(--ribbon-light),
+    inset 0 0 0 5.5px var(--ribbon-stroke);
   pointer-events: none;
   z-index: 3;
 }
 
-.banner-crown {
+.banner-ribbon-top {
   position: absolute;
+  top: -22px;
   left: 50%;
   transform: translateX(-50%);
+  width: min(380px, 78%);
+  height: 44px;
   pointer-events: none;
   z-index: 5;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 4px rgba(24, 34, 42, 0.22));
+  filter: drop-shadow(0 0 6px var(--ribbon-glow)) drop-shadow(0 3px 5px rgba(24, 34, 42, 0.2));
 }
 
-.banner-crown-top {
-  top: -19px;
-  width: 184px;
-  height: 34px;
-}
-
-.banner-crown-bottom {
-  bottom: -17px;
-  width: 164px;
-  height: 32px;
-}
-
-.banner-corner {
+.ribbon-corner {
   position: absolute;
-  top: -13px;
-  width: 64px;
+  width: 68px;
+  height: 68px;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 2px 5px rgba(24, 34, 42, 0.22));
+}
+
+.rc-tl {
+  top: -15px;
+  left: -15px;
+}
+
+.rc-tr {
+  top: -15px;
+  right: -15px;
+  transform: scaleX(-1);
+}
+
+.rc-bl {
+  bottom: -15px;
+  left: -15px;
+  transform: scaleY(-1);
+}
+
+.rc-br {
+  bottom: -15px;
+  right: -15px;
+  transform: scale(-1, -1);
+}
+
+.banner-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
   height: 42px;
   pointer-events: none;
   z-index: 5;
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.85)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.2));
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.2));
 }
 
-.corner-tl {
-  left: -8px;
-}
-
-.corner-tr {
-  right: -8px;
-  transform: scaleX(-1);
-}
+.side-l { left: -12px; }
+.side-r { right: -12px; }
 
 .cover-shade {
   position: absolute;
@@ -317,12 +345,12 @@ body {
   gap: 22px;
 }
 
-/* Circular Avatar with Matching Luminous Double Filigree Ring & 4 Blossoms */
+/* Circular Avatar with Silk Ribbon Ring + Bottom-Left Bow */
 .avatar-ornament-wrap {
   position: relative;
-  width: 146px;
-  height: 146px;
-  margin-top: -66px;
+  width: 158px;
+  height: 158px;
+  margin-top: -72px;
   flex-shrink: 0;
   z-index: 6;
   display: flex;
@@ -331,8 +359,8 @@ body {
 }
 
 .avatar-frame {
-  width: 124px;
-  height: 124px;
+  width: 126px;
+  height: 126px;
   border-radius: 50%;
   overflow: hidden;
   background: #2b3942;
@@ -353,13 +381,13 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.82)) drop-shadow(0 2px 6px rgba(24, 34, 42, 0.25));
+  filter: drop-shadow(0 0 6px var(--ribbon-glow)) drop-shadow(0 3px 6px rgba(24, 34, 42, 0.24));
 }
 
 .presence-dot {
   position: absolute;
-  right: 17px;
-  bottom: 17px;
+  right: 22px;
+  bottom: 22px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -377,7 +405,7 @@ body {
 .name-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -388,20 +416,44 @@ body {
   line-height: 1.2;
 }
 
-/* Matching double-trimmed ornamental handle pill (subtle echo of Image 3 nameplate) */
+/* Silk-bow flanked ornamental handle nameplate (nekomacore style) */
+.handle-ribbon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
 .handle-crest {
   font-family: "Newsreader", Georgia, serif;
   font-style: italic;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: #f4f2ec;
   background: linear-gradient(135deg, var(--stage-from), var(--stage-to));
-  padding: 3px 13px;
+  padding: 4px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  border: 1.5px solid var(--ribbon-light);
   box-shadow:
-    0 0 0 2px var(--accent-soft),
-    0 0 10px rgba(255, 255, 255, 0.45);
+    0 0 0 1px var(--ribbon-stroke),
+    0 0 10px var(--ribbon-glow),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.16);
   transition: background 0.35s ease;
+}
+
+.mini-bow {
+  position: absolute;
+  width: 30px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 4px var(--ribbon-glow)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.25));
+}
+
+.mini-bow-l {
+  left: -15px;
+}
+
+.mini-bow-r {
+  right: -15px;
 }
 
 .tagline {
@@ -583,164 +635,77 @@ body {
   text-align: right;
 }
 
-/* 03 · Ink-Slate Vinyl Music Player */
-.music-mode-badge {
-  margin-left: auto;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.69rem;
-  color: var(--ink-muted);
-  padding: 2px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--glass-line);
-}
-
-.player-stage {
-  border-radius: 16px;
-  padding: 20px;
-  background:
-    radial-gradient(circle at 88% 18%, var(--seal-glow), transparent 44%),
-    linear-gradient(135deg, var(--stage-from) 0%, var(--stage-to) 100%);
-  color: #f4f2ec;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 28px rgba(24, 34, 42, 0.18);
+/* 03 · Âm nhạc (Light Editorial Paper-Glass Player matching site harmony) */
+.player-deck {
+  border-radius: 15px;
+  padding: 16px 18px;
+  background: var(--glass-tint);
+  border: 1px solid var(--glass-border);
   display: flex;
   flex-direction: column;
+  gap: 14px;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.deck-top {
+  display: flex;
+  align-items: center;
   gap: 16px;
-  transition: background 0.35s ease;
 }
 
-.stage-main {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-/* Spinning Ink Vinyl Record */
-.vinyl-wrap {
-  width: 86px;
-  height: 86px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.vinyl-disc {
-  position: relative;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background:
-    repeating-radial-gradient(
-      circle at center,
-      #1a2329 0px,
-      #1a2329 2px,
-      #25323a 2.5px,
-      #182026 4px
-    );
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 8px 18px rgba(0, 0, 0, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: vinylSpin 14s linear infinite;
-  animation-play-state: paused;
-}
-
-.music-section.is-playing .vinyl-disc {
-  animation-play-state: running;
-}
-
-@keyframes vinylSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.vinyl-label {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
+.deck-cover {
+  width: 66px;
+  height: 66px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 2px solid rgba(244, 242, 236, 0.72);
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 16px var(--shadow-color);
+  background: var(--glass-strong);
 }
 
-.vinyl-label img {
+.deck-cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.35);
+  object-position: center;
   display: block;
 }
 
-.vinyl-spindle {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #f4f2ec;
-  border: 2px solid var(--seal);
-}
-
-.stage-body {
+.deck-info {
   min-width: 0;
   flex: 1;
 }
 
-.stage-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.67rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(244, 242, 236, 0.68);
-  margin-bottom: 4px;
-}
-
-.stage-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(244, 242, 236, 0.45);
-  transition: background-color 0.2s ease;
-}
-
-.music-section.is-playing .stage-dot {
-  background: var(--seal);
-  box-shadow: 0 0 8px var(--seal-glow);
-}
-
-.stage-title {
+.deck-title {
   font-family: "Newsreader", Georgia, serif;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 500;
-  color: #faf8f3;
+  color: var(--ink);
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.stage-artist {
-  font-size: 0.78rem;
-  color: rgba(244, 242, 236, 0.68);
+.deck-artist {
+  font-size: 0.79rem;
+  color: var(--ink-muted);
   margin-top: 2px;
 }
 
-/* Custom sleek progress & volume bars */
-.stage-seek {
-  margin-top: 12px;
+/* Hairline progress & volume tracks */
+.deck-seek {
+  margin-top: 10px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.stage-time {
+.deck-time {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.7rem;
-  color: rgba(244, 242, 236, 0.7);
+  color: var(--ink-muted);
   min-width: 34px;
 }
 
@@ -758,7 +723,7 @@ body {
 }
 
 .bar-track:focus-visible {
-  outline: 1.5px solid rgba(244, 242, 236, 0.55);
+  outline: 1.5px solid var(--accent);
   border-radius: 6px;
 }
 
@@ -767,7 +732,7 @@ body {
   width: 100%;
   height: 3px;
   border-radius: 999px;
-  background: rgba(244, 242, 236, 0.2);
+  background: var(--glass-line);
 }
 
 .bar-fill {
@@ -776,7 +741,7 @@ body {
   height: 3px;
   width: 0%;
   border-radius: 999px;
-  background: #f4f2ec;
+  background: var(--accent);
   pointer-events: none;
   transition: width 0.12s linear;
 }
@@ -790,8 +755,8 @@ body {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 0 2px rgba(166, 61, 54, 0.55);
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--glass-strong);
   transition: transform 0.15s ease;
 }
 
@@ -800,9 +765,9 @@ body {
   transform: translateY(-50%) scale(1);
 }
 
-.stage-controls {
+.deck-controls {
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px dashed var(--glass-line);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -815,41 +780,44 @@ body {
   gap: 8px;
 }
 
-.stage-btn {
+.deck-btn {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f4f2ec;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-strong);
+  color: var(--accent-deep);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.16s ease, transform 0.14s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
 }
 
-.stage-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
+.deck-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
-.stage-btn:active {
+.deck-btn:active {
   transform: scale(0.93);
 }
 
-.stage-play {
-  width: 38px;
-  height: 38px;
-  background: #f4f2ec;
-  border-color: #f4f2ec;
-  color: var(--stage-from);
+.deck-play {
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
-.stage-play:hover {
-  background: #ffffff;
+.deck-play:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
 }
 
-.stage-vol {
+.deck-vol {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -859,7 +827,7 @@ body {
 .mute-btn {
   border: none;
   background: transparent;
-  color: rgba(244, 242, 236, 0.72);
+  color: var(--ink-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -868,14 +836,14 @@ body {
 }
 
 .mute-btn:hover {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .vol-track {
   flex: 1;
 }
 
-/* Tracklist below dark ink stage */
+/* Hairline tracklist below deck */
 .track-list {
   list-style: none;
   margin-top: 14px;
@@ -1274,12 +1242,12 @@ body {
     bottom: 11px;
   }
 
-  .stage-main {
+  .deck-top {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .stage-vol {
+  .deck-vol {
     width: 88px;
   }
 }

@@ -42,30 +42,19 @@ window.PROFILE_CONFIG = {
     }
   ],
 
-  // 03 · Danh sách nhạc (thêm đường dẫn file .mp3 vào `src`, ví dụ: "assets/music/bai1.mp3")
-  // Nếu `src` để trống "", trình phát sẽ phát giai điệu không lời nhẹ nhàng (nhạc nền mẫu)
+  // 03 · Âm nhạc (chép file .mp3 vào assets/music/ rồi điền đường dẫn vào `src`, có thể thêm `cover` riêng)
+  // Khi mở web, nhạc sẽ tự động phát tăng dần từ 2% lên `musicVolume` (mặc định 35%) trong `musicFadeMs` ms
+  musicVolume: 0.35,
+  musicFadeMs: 3200,
   music: [
     {
-      title: "Tĩnh Dạ · Độc Tấu Cầm & Mưa",
-      artist: "Nhạc Không Lời Tập Trung",
-      duration: "03:20",
-      src: "",
-      preset: "guzheng"
+      title: "Time machine",
+      artist: "mj apanay (ft. aren park)",
+      duration: "03:46",
+      src: "assets/music/time_machine.mp3",
+      cover: "assets/timemachine.jpg"
     },
-    {
-      title: "Hương Trà Chiều · Piano Tối Giản",
-      artist: "Acoustic Study Sessions",
-      duration: "02:55",
-      src: "",
-      preset: "piano"
-    },
-    {
-      title: "Liên Hoa · Giai Điệu Cổ Phong Nhẹ",
-      artist: "Instrumental Archive",
-      duration: "03:45",
-      src: "",
-      preset: "ambient"
-    }
+
   ],
 
   // Thông tin Discord (UID đã kiểm tra: cần vào server discord.gg/lanyard để tự động hiện trạng thái live)
@@ -76,6 +65,9 @@ window.PROFILE_CONFIG = {
     status: "online",
     message: "Sẵn sàng trao đổi công việc và dự án."
   },
+
+  // Màu khung ruy-băng (để trống "" để tự động đổi màu theo ảnh; hoặc điền mã hex như "#c46d7b", "#4e7a63", "#c29b57")
+  frameColor: "",
 
   // Ảnh trong thư mục assets/
   images: {
@@ -88,12 +80,12 @@ window.PROFILE_CONFIG = {
 
   // Mạng xã hội & liên hệ
   links: {
-    github: "https://github.com",
-    facebook: "https://facebook.com",
+    github: "https://github.com/Ozycifer",
+    facebook: "https://www.facebook.com/phamdiepgiabao/?locale=vi_VN",
     discord: "https://discord.com/users/940421178152071208",
-    instagram: "https://instagram.com",
-    youtube: "https://youtube.com",
-    email: "you@example.com"
+    instagram: "https://www.instagram.com/phamdiepgiabao/",
+    youtube: "#",
+    email: "giabaophamdiep@gmail.com"
   },
 
   quote: "“Tĩnh tại giữa nhịp sống vội vã, chỉn chu trong từng chi tiết nhỏ.”"

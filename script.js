@@ -187,18 +187,13 @@
   syncLanyard();
   if (discordUid) setInterval(syncLanyard, 60000);
 
-  // 4. Ink-Slate Vinyl Music Player (real <audio> when `src` set, gentle Web Audio instrumental fallback otherwise)
-  const tracks = Array.isArray(cfg.music) && cfg.music.length ? cfg.music : [
-    { title: "Tĩnh Dạ · Độc Tấu Cầm", artist: "Nhạc Không Lời", duration: "03:20", src: "", preset: "guzheng" }
-  ];
-
+  // 4. Clean Audio Player (chỉ phát file âm thanh thật cấu hình trong config.js)
+  const tracks = Array.isArray(cfg.music) && cfg.music.length ? cfg.music : [];
   const musicSection = document.getElementById("music");
   const audioEl = document.getElementById("audio-el");
-  const vinylCover = document.getElementById("vinyl-cover");
-  const stageStatus = document.getElementById("stage-status");
+  const deckCoverImg = document.getElementById("deck-cover-img");
   const titleEl = document.getElementById("player-title");
   const artistEl = document.getElementById("player-artist");
-  const modeBadge = document.getElementById("music-mode-badge");
   const seekTrack = document.getElementById("seek-track");
   const seekFill = document.getElementById("seek-fill");
   const volTrack = document.getElementById("vol-track");
@@ -209,27 +204,15 @@
   const iconPause = document.getElementById("icon-pause");
   const trackListEl = document.getElementById("track-list");
 
-  if (vinylCover && cfg.images?.sideArt) vinylCover.src = cfg.images.sideArt;
+  const defaultVol = Math.max(0.05, Math.min(1, Number(cfg.musicVolume ?? 0.35)));
+  const autoFadeMs = Math.max(400, Number(cfg.musicFadeMs ?? 3200));
 
   let currentIdx = 0;
   let isPlaying = false;
-  let volume = 0.55;
-  let prevVolume = 0.55;
-  let synthCtx = null;
-  let synthTimer = null;
-  let synthElapsed = 0;
-  let synthStep = 0;
-
-  const PRESET_SCALES = {
-    guzheng: [293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25],
-    piano:   [261.63, 293.66, 329.63, 392.0, 440.0, 523.25],
-    ambient: [220.0, 261.63, 293.66, 329.63, 392.0, 440.0]
-  };
-
-  function parseDur(str) {
-    const parts = String(str || "3:00").split(":").map(Number);
-    return (parts[0] || 3) * 60 + (parts[1] || 0);
-  }
+  let volume = defaultVol;
+  let prevVolume = defaultVol;
+  let fadeRaf = null;
+  let userTouchedPlayer = false;
 
   function fmtTime(sec) {
     const s = Math.max(0, Math.floor(sec));
@@ -242,6 +225,13 @@
     seekTrack.setAttribute("aria-valuenow", String(Math.round(clamped)));
   }
 
+  function cancelFade() {
+    if (fadeRaf) {
+      cancelAnimationFrame(fadeRaf);
+      fadeRaf = null;
+    }
+  }
+
   function setVolVisual(v) {
     volume = Math.max(0, Math.min(1, v));
     audioEl.volume = volume;
@@ -250,49 +240,38 @@
     volTrack.setAttribute("aria-valuenow", String(pct));
   }
 
-  function stopSynth() {
-    if (synthTimer) {
-      clearInterval(synthTimer);
-      synthTimer = null;
+  // Tăng âm lượng mượt từ mức rất nhỏ lên mức vừa phải để không gây giật mình
+  function fadeAudioVolume(fromVol, toVol, durationMs) {
+    cancelFade();
+    const startVal = Math.max(0, Math.min(1, fromVol));
+    const endVal = Math.max(0, Math.min(1, toVol));
+    audioEl.volume = startVal;
+    const startTs = performance.now();
+
+    function tick(now) {
+      const t = Math.min(1, (now - startTs) / durationMs);
+      const eased = 1 - (1 - t) * (1 - t); // ease-out quad
+      const current = startVal + (endVal - startVal) * eased;
+      audioEl.volume = current;
+      const pct = Math.round(current * 100);
+      volFill.style.width = `${pct}%`;
+      volTrack.setAttribute("aria-valuenow", String(pct));
+
+      if (t < 1 && isPlaying) {
+        fadeRaf = requestAnimationFrame(tick);
+      } else {
+        fadeRaf = null;
+        if (isPlaying) setVolVisual(endVal);
+      }
     }
-  }
 
-  function playGentleNote(preset) {
-    if (volume <= 0.001) return;
-    if (!synthCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      synthCtx = new Ctx();
-    }
-    if (synthCtx.state === "suspended") synthCtx.resume();
-
-    const scale = PRESET_SCALES[preset] || PRESET_SCALES.guzheng;
-    const freq = scale[(synthStep * 2 + (synthStep % 3)) % scale.length];
-    synthStep += 1;
-
-    const now = synthCtx.currentTime;
-    const osc = synthCtx.createOscillator();
-    const gain = synthCtx.createGain();
-    const peak = volume * 0.11;
-
-    osc.type = preset === "ambient" ? "sine" : "triangle";
-    osc.frequency.setValueAtTime(freq, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), now + 0.06);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
-
-    osc.connect(gain);
-    gain.connect(synthCtx.destination);
-    osc.start(now);
-    osc.stop(now + 1.7);
+    fadeRaf = requestAnimationFrame(tick);
   }
 
   function syncPlayState() {
     iconPlay.classList.toggle("hidden", isPlaying);
     iconPause.classList.toggle("hidden", !isPlaying);
     musicSection.classList.toggle("is-playing", isPlaying);
-    stageStatus.textContent = isPlaying ? "Đang phát" : "Tạm dừng";
   }
 
   function renderTrackList() {
@@ -316,25 +295,31 @@
         </span>
         <span class="track-dur">${t.duration || ""}</span>
       `;
-      btn.addEventListener("click", () => selectTrack(idx, true));
+      btn.addEventListener("click", () => {
+        userTouchedPlayer = true;
+        selectTrack(idx, true);
+      });
       li.appendChild(btn);
       trackListEl.appendChild(li);
     });
   }
 
   function loadTrack(idx) {
+    if (!tracks.length) return;
+    cancelFade();
     currentIdx = (idx + tracks.length) % tracks.length;
     const t = tracks[currentIdx];
-    stopSynth();
     audioEl.pause();
-    synthElapsed = 0;
 
     titleEl.textContent = t.title;
-    artistEl.textContent = t.artist;
+    artistEl.textContent = t.artist || "";
     timeCur.textContent = "0:00";
-    timeTot.textContent = t.duration || "03:00";
+    timeTot.textContent = t.duration || "--:--";
     setSeekVisual(0);
-    modeBadge.textContent = t.src ? "MP3" : "Nhạc nền mẫu";
+
+    if (deckCoverImg) {
+      deckCoverImg.src = t.cover || cfg.images?.sideArt || cfg.images?.avatar || "assets/art.jpg";
+    }
 
     if (t.src) {
       audioEl.src = t.src;
@@ -345,59 +330,52 @@
     renderTrackList();
   }
 
-  function startPlayback() {
+  function startPlayback({ fadeMs = 800, silentError = false } = {}) {
     const t = tracks[currentIdx];
-    isPlaying = true;
-    syncPlayState();
+    if (!t || !t.src) {
+      isPlaying = false;
+      syncPlayState();
+      if (!silentError) showToast("Chưa gắn đường dẫn file .mp3 trong config.js");
+      return Promise.resolve(false);
+    }
 
-    if (t.src) {
-      audioEl.play().catch(() => {
+    const startVol = volume > 0.02 ? 0.02 : 0;
+    audioEl.volume = startVol;
+
+    return audioEl
+      .play()
+      .then(() => {
+        isPlaying = true;
+        syncPlayState();
+        if (volume > 0.02) fadeAudioVolume(startVol, volume, fadeMs);
+        else setVolVisual(0);
+        return true;
+      })
+      .catch(() => {
         isPlaying = false;
         syncPlayState();
+        if (!silentError) showToast("Không thể phát tệp âm thanh này");
+        return false;
       });
-    } else {
-      const totalSec = parseDur(t.duration);
-      playGentleNote(t.preset);
-      stopSynth();
-      synthTimer = setInterval(() => {
-        synthElapsed += 1;
-        if (synthElapsed >= totalSec) {
-          selectTrack(currentIdx + 1, true);
-          return;
-        }
-        timeCur.textContent = fmtTime(synthElapsed);
-        setSeekVisual((synthElapsed / totalSec) * 100);
-        if (synthElapsed % 2 === 0) playGentleNote(t.preset);
-      }, 1000);
-    }
   }
 
   function pausePlayback() {
+    cancelFade();
     isPlaying = false;
     syncPlayState();
     audioEl.pause();
-    stopSynth();
   }
 
   function selectTrack(idx, autoPlay) {
     loadTrack(idx);
-    if (autoPlay) startPlayback();
-    else {
+    if (autoPlay && tracks[currentIdx]?.src) {
+      startPlayback({ fadeMs: 800 });
+    } else {
       isPlaying = false;
       syncPlayState();
-    }
-  }
-
-  function seekToRatio(ratio) {
-    const clamped = Math.max(0, Math.min(1, ratio));
-    const t = tracks[currentIdx];
-    setSeekVisual(clamped * 100);
-    if (t.src && audioEl.duration) {
-      audioEl.currentTime = clamped * audioEl.duration;
-    } else {
-      const totalSec = parseDur(t.duration);
-      synthElapsed = Math.round(clamped * totalSec);
-      timeCur.textContent = fmtTime(synthElapsed);
+      if (autoPlay && !tracks[currentIdx]?.src) {
+        showToast("Chưa gắn đường dẫn file .mp3 trong config.js");
+      }
     }
   }
 
@@ -405,31 +383,46 @@
     trackEl.addEventListener("click", (e) => {
       const rect = trackEl.getBoundingClientRect();
       if (!rect.width) return;
-      onRatio((e.clientX - rect.left) / rect.width);
+      onRatio(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)));
     });
   }
 
-  bindBarClick(seekTrack, seekToRatio);
+  bindBarClick(seekTrack, (ratio) => {
+    if (!audioEl.duration) return;
+    audioEl.currentTime = ratio * audioEl.duration;
+    setSeekVisual(ratio * 100);
+  });
+
   bindBarClick(volTrack, (r) => {
+    cancelFade();
     if (r > 0.02) prevVolume = r;
     setVolVisual(r);
   });
 
   document.getElementById("btn-mute").addEventListener("click", () => {
+    userTouchedPlayer = true;
+    cancelFade();
     if (volume > 0.01) {
       prevVolume = volume;
       setVolVisual(0);
     } else {
-      setVolVisual(prevVolume || 0.55);
+      setVolVisual(prevVolume || defaultVol);
     }
   });
 
   document.getElementById("btn-play").addEventListener("click", () => {
+    userTouchedPlayer = true;
     if (isPlaying) pausePlayback();
-    else startPlayback();
+    else startPlayback({ fadeMs: 800 });
   });
-  document.getElementById("btn-prev").addEventListener("click", () => selectTrack(currentIdx - 1, isPlaying));
-  document.getElementById("btn-next").addEventListener("click", () => selectTrack(currentIdx + 1, isPlaying));
+  document.getElementById("btn-prev").addEventListener("click", () => {
+    userTouchedPlayer = true;
+    selectTrack(currentIdx - 1, isPlaying);
+  });
+  document.getElementById("btn-next").addEventListener("click", () => {
+    userTouchedPlayer = true;
+    selectTrack(currentIdx + 1, isPlaying);
+  });
 
   audioEl.addEventListener("timeupdate", () => {
     if (!audioEl.duration) return;
@@ -439,7 +432,35 @@
   });
   audioEl.addEventListener("ended", () => selectTrack(currentIdx + 1, true));
 
+  // Tự động phát êm ái khi mở trang (fallback sang lần tương tác đầu tiên nếu trình duyệt chặn autoplay)
+  function initGentleAutoPlay() {
+    const firstPlayableIdx = tracks.findIndex((t) => Boolean(t.src));
+    if (firstPlayableIdx === -1) return;
+    if (firstPlayableIdx !== currentIdx) loadTrack(firstPlayableIdx);
+
+    startPlayback({ fadeMs: autoFadeMs, silentError: true }).then((started) => {
+      if (started || userTouchedPlayer) return;
+
+      function unlockOnFirstGesture(e) {
+        cleanupUnlock();
+        if (userTouchedPlayer || isPlaying) return;
+        // Không tự phát đè nếu người dùng vừa bấm chính nút điều khiển nhạc
+        if (e.target && e.target.closest && e.target.closest("#music")) return;
+        startPlayback({ fadeMs: autoFadeMs, silentError: true });
+      }
+
+      function cleanupUnlock() {
+        window.removeEventListener("pointerdown", unlockOnFirstGesture, true);
+        window.removeEventListener("keydown", unlockOnFirstGesture, true);
+      }
+
+      window.addEventListener("pointerdown", unlockOnFirstGesture, true);
+      window.addEventListener("keydown", unlockOnFirstGesture, true);
+    });
+  }
+
   setVolVisual(volume);
   loadTrack(0);
   syncPlayState();
+  initGentleAutoPlay();
 })();
