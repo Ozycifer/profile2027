@@ -79,9 +79,9 @@ window.PROFILE_CONFIG = {
 
   // Ảnh trong thư mục assets/
   images: {
-    background: "assets/a2.jpg",
-    banner: "assets/a2.jpg",
-    avatar: "assets/a1.jpg",
+    background: "assets/alt-banner.jpg",
+    banner: "assets/alt-banner.jpg",
+    avatar: "assets/alt-avatar.jpg",
     sideArt: "assets/art.jpg",
     sideArtCaption: "fig. 01 — thủy mặc liên hoa"
   },
