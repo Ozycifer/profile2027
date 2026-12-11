@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảo.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Soft blurred lotus ink-wash backdrop -->
+  <div id="bg" aria-hidden="true"></div>
+
+  <div class="page">
+    <!-- Top Floating Navigation Bar -->
+    <header class="topbar glass">
+      <div class="topbar-left">
+        <a href="#" class="brand" id="brand-name">Bảo.</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="live-clock" id="live-clock">--:--</span>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Điều hướng">
+        <a href="#about">Giới thiệu</a>
+        <a href="#projects">Dự án</a>
+        <a href="#music">Âm nhạc</a>
+        <button type="button" id="cat-toggle" class="cat-pill" title="Bật / Tắt mèo oneko" aria-pressed="true">
+          <span class="cat-mini" aria-hidden="true"></span>
+          <span class="cat-pill-text">oneko</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Reusable SVG floral filigree symbol (matches Image 3 luminous 5-petal blossom) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <g id="blossom-ornament">
+          <g fill="#ffffff" stroke="#8ea0ac" stroke-width="0.65" stroke-linejoin="round">
+            <path d="M0,-2.2 C-2.4,-4.4 -4.6,-8.6 -2.2,-10.6 C-0.8,-11.7 0,-9.8 0,-9.8 C0,-9.8 0.8,-11.7 2.2,-10.6 C4.6,-8.6 2.4,-4.4 0,-2.2 Z"/>
+            <path d="M0,-2.2 C-2.4,-4.4 -4.6,-8.6 -2.2,-10.6 C-0.8,-11.7 0,-9.8 0,-9.8 C0,-9.8 0.8,-11.7 2.2,-10.6 C4.6,-8.6 2.4,-4.4 0,-2.2 Z" transform="rotate(72)"/>
+            <path d="M0,-2.2 C-2.4,-4.4 -4.6,-8.6 -2.2,-10.6 C-0.8,-11.7 0,-9.8 0,-9.8 C0,-9.8 0.8,-11.7 2.2,-10.6 C4.6,-8.6 2.4,-4.4 0,-2.2 Z" transform="rotate(144)"/>
+            <path d="M0,-2.2 C-2.4,-4.4 -4.6,-8.6 -2.2,-10.6 C-0.8,-11.7 0,-9.8 0,-9.8 C0,-9.8 0.8,-11.7 2.2,-10.6 C4.6,-8.6 2.4,-4.4 0,-2.2 Z" transform="rotate(216)"/>
+            <path d="M0,-2.2 C-2.4,-4.4 -4.6,-8.6 -2.2,-10.6 C-0.8,-11.7 0,-9.8 0,-9.8 C0,-9.8 0.8,-11.7 2.2,-10.6 C4.6,-8.6 2.4,-4.4 0,-2.2 Z" transform="rotate(288)"/>
+          </g>
+          <circle cx="0" cy="0" r="2.2" fill="#dce4e8" stroke="#6f828e" stroke-width="0.6"/>
+          <circle cx="0" cy="0" r="0.9" fill="#ffffff"/>
+        </g>
+      </defs>
+    </svg>
+
+    <!-- Panoramic Cover + Ornamental Filigree Frame (Image 3 style) -->
+    <section class="hero-sheet glass">
+      <div class="hero-stage">
+        <div class="banner-ornament-wrap">
+          <div class="hero-cover">
+            <img id="banner-img" src="assets/banner.jpg" alt="" />
+            <div class="cover-shade"></div>
+            <div class="cover-meta">
+              <span class="cover-date" id="cover-date">Friday, 11 Dec</span>
+              <span class="cover-caption" id="banner-caption">tĩnh tại &amp; chỉn chu</span>
+            </div>
+          </div>
+
+          <!-- Double luminous silver-white filigree frame + floral crown & corner vines -->
+          <div class="banner-frame-ring" aria-hidden="true"></div>
+
+          <!-- Top-center blossom + delicate vine flourishes -->
+          <svg class="banner-crown banner-crown-top" viewBox="0 0 180 34" aria-hidden="true">
+            <path d="M18,22 C40,22 52,14 72,17 C80,18 85,15 90,15 C95,15 100,18 108,17 C128,14 140,22 162,22" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M52,16 C47,10 54,6 60,12 C62,14 60,17 56,17 Z" fill="#ffffff" opacity="0.92"/>
+            <path d="M128,16 C133,10 126,6 120,12 C118,14 120,17 124,17 Z" fill="#ffffff" opacity="0.92"/>
+            <circle cx="38" cy="15" r="1.4" fill="#ffffff"/>
+            <circle cx="142" cy="15" r="1.4" fill="#ffffff"/>
+            <use href="#blossom-ornament" transform="translate(90, 17) scale(1.18)"/>
+          </svg>
+
+          <!-- Bottom-center blossom + delicate vine flourishes -->
+          <svg class="banner-crown banner-crown-bottom" viewBox="0 0 160 32" aria-hidden="true">
+            <path d="M22,14 C44,14 54,20 72,17 C78,16 82,16 88,17 C106,20 116,14 138,14" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M54,17 C50,22 56,25 61,20 Z" fill="#ffffff" opacity="0.88"/>
+            <path d="M106,17 C110,22 104,25 99,20 Z" fill="#ffffff" opacity="0.88"/>
+            <use href="#blossom-ornament" transform="translate(80, 16) scale(1.02)"/>
+          </svg>
+
+          <!-- Corner vine leaf accents (top-left & top-right) -->
+          <svg class="banner-corner corner-tl" viewBox="0 0 64 42" aria-hidden="true">
+            <path d="M6,34 C7,16 18,9 36,9 C45,9 53,7 58,4" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M16,12 C11,6 18,2 23,8 C24,10 21,13 18,12 Z" fill="#ffffff" opacity="0.9"/>
+            <path d="M29,8 C27,2 34,0 37,6 C37,8 33,9 29,8 Z" fill="#ffffff" opacity="0.85"/>
+            <circle cx="46" cy="13" r="1.2" fill="#ffffff"/>
+          </svg>
+          <svg class="banner-corner corner-tr" viewBox="0 0 64 42" aria-hidden="true">
+            <path d="M6,34 C7,16 18,9 36,9 C45,9 53,7 58,4" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M16,12 C11,6 18,2 23,8 C24,10 21,13 18,12 Z" fill="#ffffff" opacity="0.9"/>
+            <path d="M29,8 C27,2 34,0 37,6 C37,8 33,9 29,8 Z" fill="#ffffff" opacity="0.85"/>
+            <circle cx="46" cy="13" r="1.2" fill="#ffffff"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="identity-bar">
+        <div class="identity-left">
+          <div class="avatar-ornament-wrap">
+            <div class="avatar-frame">
+              <img id="avatar-img" src="assets/avatar.jpg" alt="Avatar Bảo Bảo" />
+            </div>
+            <!-- Double luminous circular ring + 4 cardinal blossoms (exact Image 3 style) -->
+            <svg class="avatar-filigree" viewBox="0 0 160 160" aria-hidden="true">
+              <circle cx="80" cy="80" r="73" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.95"/>
+              <circle cx="80" cy="80" r="68.5" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.85"/>
+              <circle cx="80" cy="80" r="70.8" fill="none" stroke="#7d909c" stroke-width="0.6" opacity="0.55"/>
+              <!-- 4 cardinal mini blossoms -->
+              <use href="#blossom-ornament" transform="translate(80, 9.5) scale(0.72)"/>
+              <use href="#blossom-ornament" transform="translate(80, 150.5) scale(0.72)"/>
+              <use href="#blossom-ornament" transform="translate(9.5, 80) scale(0.72)"/>
+              <use href="#blossom-ornament" transform="translate(150.5, 80) scale(0.72)"/>
+              <!-- Delicate sparkling glint dots -->
+              <circle cx="29" cy="29" r="1.4" fill="#ffffff" opacity="0.9"/>
+              <circle cx="131" cy="29" r="1.4" fill="#ffffff" opacity="0.9"/>
+              <circle cx="29" cy="131" r="1.4" fill="#ffffff" opacity="0.9"/>
+              <circle cx="131" cy="131" r="1.4" fill="#ffffff" opacity="0.9"/>
+            </svg>
+            <span class="presence-dot" id="status-dot" title="Trạng thái"></span>
+          </div>
+          <div class="identity-text">
+            <div class="name-row">
+              <h1 id="profile-name">Bảo Bảo</h1>
+              <span class="handle-crest" id="profile-handle">@lAngTuc0don</span>
+            </div>
+            <p class="tagline" id="profile-tagline">Phát triển web, phần mềm &amp; thiết kế giao diện.</p>
+          </div>
+        </div>
+
+        <div class="social-strip" aria-label="Mạng xã hội">
+          <a class="icon-btn" id="link-github" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          </a>
+          <a class="icon-btn" id="link-facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/></svg>
+          </a>
+          <a class="icon-btn" id="link-discord" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9-.2 13.5.2 17.9a20 20 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a13 13 0 0 1-2 .9l1.3 2.1a20 20 0 0 0 6-3c.5-5.1-.8-9.5-3.5-13.5zM8.1 15.2c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7.8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
+          </a>
+          <a class="icon-btn" id="link-instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="icon-btn" id="link-youtube" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+          </a>
+          <button type="button" class="icon-btn copy-email-trigger" aria-label="Sao chép Email" title="Sao chép Email">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Editorial Two-Column Body (65% Main / 35% Side) -->
+    <main class="editorial-grid">
+      <!-- Left Column: About, Projects Index, Music Player -->
+      <div class="main-col">
+        <section id="about" class="sheet glass">
+          <div class="section-head">
+            <span class="section-num">01</span>
+            <h2>Giới thiệu</h2>
+          </div>
+          <div class="about-copy" id="about-copy"></div>
+          <dl class="facts-grid" id="facts-grid"></dl>
+        </section>
+
+        <section id="projects" class="sheet glass">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <h2>Dự án tiêu biểu</h2>
+          </div>
+          <div class="project-list" id="project-list"></div>
+        </section>
+
+        <!-- 03 · Ink-Slate Vinyl Music Player -->
+        <section id="music" class="sheet glass music-section">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <h2>Góc nghe nhạc</h2>
+            <span class="music-mode-badge" id="music-mode-badge">Nhạc không lời</span>
+          </div>
+
+          <div class="player-stage">
+            <div class="stage-main">
+              <div class="vinyl-wrap" aria-hidden="true">
+                <div class="vinyl-disc">
+                  <div class="vinyl-label">
+                    <img id="vinyl-cover" src="assets/art.jpg" alt="" />
+                  </div>
+                  <span class="vinyl-spindle"></span>
+                </div>
+              </div>
+
+              <div class="stage-body">
+                <div class="stage-kicker">
+                  <span class="stage-dot"></span>
+                  <span id="stage-status">Tạm dừng</span>
+                </div>
+                <div class="stage-title" id="player-title">Tĩnh Dạ · Độc Tấu Cầm &amp; Mưa</div>
+                <div class="stage-artist" id="player-artist">Nhạc Không Lời Tập Trung</div>
+
+                <div class="stage-seek">
+                  <span class="stage-time" id="time-current">0:00</span>
+                  <div id="seek-track" class="bar-track" role="slider" tabindex="0" aria-label="Tiến độ bài nhạc" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="seek-fill" class="bar-fill"></div>
+                  </div>
+                  <span class="stage-time" id="time-total">03:20</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-controls">
+              <div class="transport-group">
+                <button type="button" class="stage-btn" id="btn-prev" aria-label="Bài trước" title="Bài trước">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button type="button" class="stage-btn stage-play" id="btn-play" aria-label="Phát hoặc tạm dừng" title="Phát / Tạm dừng">
+                  <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                </button>
+                <button type="button" class="stage-btn" id="btn-next" aria-label="Bài tiếp" title="Bài tiếp">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+              </div>
+
+              <div class="stage-vol" title="Âm lượng">
+                <button type="button" class="mute-btn" id="btn-mute" aria-label="Tắt hoặc bật âm thanh">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                </button>
+                <div id="vol-track" class="bar-track vol-track" role="slider" tabindex="0" aria-label="Âm lượng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+                  <div id="vol-fill" class="bar-fill" style="width: 55%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="track-list" id="track-list"></ul>
+          <audio id="audio-el" preload="metadata"></audio>
+        </section>
+      </div>
+
+      <!-- Right Column: Framed Lotus Ink Print, Verified Discord Card, Direct Email -->
+      <aside class="side-col">
+        <figure class="art-frame glass">
+          <div class="art-mat">
+            <img id="side-art-img" src="assets/art.jpg" alt="Thủy mặc liên hoa" />
+          </div>
+          <figcaption id="side-art-caption">fig. 01 — thủy mặc liên hoa</figcaption>
+        </figure>
+
+        <section class="sheet glass rpc-card" aria-label="Thông tin Discord">
+          <div class="rpc-top">
+            <div class="rpc-av">
+              <img id="rpc-avatar" src="assets/avatar.jpg" alt="" />
+              <span class="rpc-dot" id="rpc-dot"></span>
+            </div>
+            <div class="rpc-meta">
+              <div class="rpc-user" id="rpc-name">Bảo Bảo</div>
+              <div class="rpc-state" id="rpc-status">@lAngTuc0don · online</div>
+            </div>
+            <a class="rpc-tag" id="rpc-profile-link" href="#" target="_blank" rel="noopener noreferrer" title="Mở hồ sơ Discord">Discord ↗</a>
+          </div>
+          <p class="rpc-msg" id="rpc-message">Sẵn sàng trao đổi công việc và dự án.</p>
+          <div class="rpc-foot">
+            <button type="button" class="uid-btn" id="copy-uid-btn" title="Sao chép Discord UID">
+              <span id="rpc-uid-text">UID: 940421178152071208</span>
+              <span class="uid-copy">Sao chép</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="sheet glass contact-card">
+          <div class="contact-label">Trao đổi &amp; Hợp tác</div>
+          <p class="contact-note">Quý đối tác hoặc bạn bè cần trao đổi công việc có thể sao chép địa chỉ email bên dưới.</p>
+          <button type="button" class="email-btn copy-email-trigger">
+            <span id="email-text">you@example.com</span>
+            <span class="copy-hint">Sao chép</span>
+          </button>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Quiet Minimal Footer -->
+    <footer class="footer">
+      <p class="footer-quote" id="footer-quote">“Tĩnh tại giữa nhịp sống vội vã, chỉn chu trong từng chi tiết nhỏ.”</p>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="theme-auto.js"></script>
+  <script src="oneko.js"></script>
+</body>
+</html>
