@@ -6,7 +6,7 @@ const crypto = require("crypto");
 
 const ROOT = __dirname;
 const DIST = path.join(ROOT, "dist");
-const JS_FILES = ["config.js", "script.js", "theme-auto.js", "oneko.js"];
+const JS_FILES = ["config.js", "script.js", "frames.js", "theme-auto.js", "oneko.js"];
 
 function minifyCss(css) {
   return css

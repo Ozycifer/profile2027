@@ -219,6 +219,13 @@ body {
   display: block;
 }
 
+/* Mount hooks stay transparent so absolute ornaments anchor directly to wrap */
+#banner-ornaments,
+#avatar-ornaments,
+#handle-ornaments {
+  display: contents;
+}
+
 /* Luminous double celestial hairline border around banner */
 .banner-frame-ring {
   position: absolute;
@@ -235,7 +242,28 @@ body {
   z-index: 3;
 }
 
-/* Top-center crescent moon + hanging star + leaf sprigs */
+.banner-frame-ring.ring-thin {
+  inset: -4px;
+  border-radius: 28px;
+  border: 1.5px solid var(--ribbon-light);
+  box-shadow:
+    0 0 0 1px var(--ribbon-stroke),
+    0 0 14px var(--ribbon-glow),
+    0 4px 16px var(--shadow-color);
+}
+
+.banner-frame-ring.ring-ribbon {
+  inset: -6px;
+  border-radius: 30px;
+  border: 4px solid var(--ribbon-mid);
+  box-shadow:
+    0 0 0 1px var(--ribbon-stroke),
+    0 0 14px var(--ribbon-glow),
+    inset 0 0 0 1.2px var(--ribbon-light),
+    0 6px 18px var(--shadow-color);
+}
+
+/* Preset 1 (moon): Crescent moon + 4-pointed stars + botanical sprigs */
 .moon-crown-top {
   position: absolute;
   top: -28px;
@@ -248,7 +276,6 @@ body {
   filter: drop-shadow(0 0 7px var(--ribbon-glow)) drop-shadow(0 2px 5px rgba(24, 34, 42, 0.25));
 }
 
-/* Corner botanical blossoms + curled leaf vines */
 .moon-corner {
   position: absolute;
   width: 76px;
@@ -262,7 +289,6 @@ body {
 .mc-tr { top: -15px; right: -15px; transform: scaleX(-1); }
 .mc-br { bottom: -15px; right: -15px; transform: scale(-1, -1); }
 
-/* Left & right side 4-pointed star jewels */
 .moon-side {
   position: absolute;
   top: 50%;
@@ -276,6 +302,97 @@ body {
 
 .ms-l { left: -14px; }
 .ms-r { right: -14px; }
+
+/* Preset 2 (wave): Intertwined flowing waves + blossoms & drifting petals */
+.banner-wave-frame {
+  position: absolute;
+  inset: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px var(--ribbon-glow)) drop-shadow(0 2px 6px rgba(24, 34, 42, 0.24));
+}
+
+.wave-floral {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 0 6px var(--ribbon-glow)) drop-shadow(0 2px 5px rgba(24, 34, 42, 0.24));
+}
+
+.wf-tl { top: -18px; left: -16px; width: 70px; height: 62px; }
+.wf-tc { top: -19px; left: 50%; transform: translateX(-50%); width: 122px; height: 38px; }
+.wf-tr { top: -16px; right: -16px; width: 64px; height: 64px; }
+.wf-br { bottom: -18px; right: -16px; width: 70px; height: 62px; }
+.wf-bl { bottom: -14px; left: 168px; width: 52px; height: 32px; }
+
+/* Preset 3 (ribbon): Silk ribbon bows + pearls + diamond side jewels */
+.banner-ribbon-top {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 40px;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 0 6px var(--ribbon-glow)) drop-shadow(0 3px 6px rgba(24, 34, 42, 0.24));
+}
+
+.ribbon-corner {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 2px 5px rgba(24, 34, 42, 0.24));
+}
+
+.rc-tl { top: -14px; left: -14px; }
+.rc-tr { top: -14px; right: -14px; transform: scaleX(-1); }
+.rc-bl { bottom: -14px; left: -14px; transform: scaleY(-1); }
+.rc-br { bottom: -14px; right: -14px; transform: scale(-1, -1); }
+
+.banner-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 42px;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.22));
+}
+
+.side-l { left: -13px; }
+.side-r { right: -13px; }
+
+/* Preset 4 (floral): Minimal double-line hairline + 5-petal blossoms */
+.banner-crown {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 0 6px var(--ribbon-glow)) drop-shadow(0 2px 5px rgba(24, 34, 42, 0.22));
+}
+
+.banner-crown-top { top: -18px; width: 168px; height: 32px; }
+.banner-crown-bottom { bottom: -16px; width: 150px; height: 30px; }
+
+.banner-corner {
+  position: absolute;
+  width: 58px;
+  height: 38px;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 2px 4px rgba(24, 34, 42, 0.2));
+}
+
+.corner-tl { top: -10px; left: -10px; }
+.corner-tr { top: -10px; right: -10px; transform: scaleX(-1); }
 
 .cover-shade {
   position: absolute;
@@ -449,6 +566,75 @@ body {
   pointer-events: none;
   z-index: 3;
   filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.25));
+}
+
+/* Wave handle ornaments */
+[data-frame-style="wave"] .handle-moon-wrap {
+  padding: 5px 8px;
+}
+
+[data-frame-style="wave"] .handle-crest {
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 10px rgba(24, 34, 42, 0.22);
+}
+
+.handle-wave-ring {
+  position: absolute;
+  inset: -1px -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.22));
+}
+
+.handle-petal-l {
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 0 4px var(--ribbon-glow)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.22));
+}
+
+.handle-blossom-r {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.24));
+}
+
+/* Ribbon handle mini bows */
+[data-frame-style="ribbon"] .handle-crest {
+  padding: 4px 22px;
+}
+
+.mini-bow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 2px 4px rgba(24, 34, 42, 0.24));
+}
+
+.mini-bow-l { left: -18px; }
+.mini-bow-r { right: -18px; }
+
+[data-frame-style="none"] .handle-crest {
+  border-width: 1px;
+  box-shadow: 0 2px 8px rgba(24, 34, 42, 0.16);
 }
 
 .tagline {
@@ -1291,6 +1477,35 @@ body {
 
   .ms-l { left: -10px; }
   .ms-r { right: -10px; }
+
+  /* Mobile scaling for wave, ribbon, and floral presets */
+  .banner-wave-frame {
+    inset: -7px;
+    width: calc(100% + 14px);
+    height: calc(100% + 14px);
+  }
+
+  .wf-tl { top: -14px; left: -12px; width: 52px; height: 46px; }
+  .wf-tc { top: -15px; width: 96px; height: 30px; }
+  .wf-tr { top: -12px; right: -12px; width: 48px; height: 48px; }
+  .wf-br { bottom: -14px; right: -12px; width: 52px; height: 46px; }
+  .wf-bl { display: none; }
+
+  .banner-ribbon-top { top: -14px; width: 220px; height: 30px; }
+  .ribbon-corner { width: 46px; height: 46px; }
+  .rc-tl { top: -10px; left: -10px; }
+  .rc-tr { top: -10px; right: -10px; }
+  .rc-bl { bottom: -10px; left: -10px; }
+  .rc-br { bottom: -10px; right: -10px; }
+  .banner-side { width: 14px; height: 32px; }
+  .side-l { left: -10px; }
+  .side-r { right: -10px; }
+
+  .banner-crown-top { top: -14px; width: 130px; height: 25px; }
+  .banner-crown-bottom { display: none; }
+  .banner-corner { width: 44px; height: 29px; }
+  .corner-tl { top: -8px; left: -8px; }
+  .corner-tr { top: -8px; right: -8px; }
 
   .cover-meta {
     display: none;

@@ -66,6 +66,9 @@ window.PROFILE_CONFIG = {
     message: "Sẵn sàng trao đổi công việc và dự án."
   },
 
+  // Kiểu khung: "moon" (trăng sao), "wave" (sóng & cánh hoa), "ribbon" (nơ ruy-băng), "floral" (hoa tối giản), "none" (trơn)
+  frameStyle: "moon",
+
   // Màu khung (để trống "" để tự động đổi màu theo ảnh; hoặc điền 1 mã hex như "#c46d7b", "#4e7a63", "#c29b57")
   frameColor: "",
 

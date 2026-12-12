@@ -37,51 +37,12 @@
       </nav>
     </header>
 
-    <!-- Reusable celestial crescent moon, 4-pointed stars, leaf sprigs & 5-petal blossoms (auto-colored) -->
+    <!-- Dynamic SVG defs populated by frames.js based on config.frameStyle -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <defs>
-        <radialGradient id="moon-blossom-grad" cx="50%" cy="82%" r="85%">
-          <stop offset="0%" style="stop-color: var(--ribbon-mid)" />
-          <stop offset="55%" style="stop-color: var(--ribbon-light)" />
-          <stop offset="100%" stop-color="#ffffff" />
-        </radialGradient>
-        <linearGradient id="moon-leaf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="60%" style="stop-color: var(--ribbon-light)" />
-          <stop offset="100%" style="stop-color: var(--ribbon-mid)" />
-        </linearGradient>
-
-        <!-- Crisp 4-pointed celestial star -->
-        <g id="celestial-star">
-          <path d="M0,-8 Q0.8,-1.2 6.5,0 Q0.8,1.2 0,8 Q-0.8,1.2 -6.5,0 Q-0.8,-1.2 0,-8 Z"
-            fill="url(#moon-leaf-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.45" stroke-linejoin="round" />
-        </g>
-
-        <!-- Delicate 5-petal luminous moonlit blossom -->
-        <g id="moon-blossom">
-          <g fill="url(#moon-blossom-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.6" stroke-linejoin="round">
-            <path d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.2 C-1.1,-12.2 0,-10.2 0,-10.2 C0,-10.2 1.1,-12.2 2.6,-11.2 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" />
-            <path d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.2 C-1.1,-12.2 0,-10.2 0,-10.2 C0,-10.2 1.1,-12.2 2.6,-11.2 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" transform="rotate(72)" />
-            <path d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.2 C-1.1,-12.2 0,-10.2 0,-10.2 C0,-10.2 1.1,-12.2 2.6,-11.2 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" transform="rotate(144)" />
-            <path d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.2 C-1.1,-12.2 0,-10.2 0,-10.2 C0,-10.2 1.1,-12.2 2.6,-11.2 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" transform="rotate(216)" />
-            <path d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.2 C-1.1,-12.2 0,-10.2 0,-10.2 C0,-10.2 1.1,-12.2 2.6,-11.2 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" transform="rotate(288)" />
-          </g>
-          <circle cx="0" cy="0" r="2.6" fill="var(--ribbon-jewel)" opacity="0.88" />
-          <circle cx="0" cy="0" r="1.1" fill="#ffffff" />
-        </g>
-
-        <!-- Graceful botanical leaf sprig (extends rightward from origin) -->
-        <g id="leaf-sprig">
-          <path d="M0,0 C10,-1 20,-4 30,-7" fill="none" stroke="var(--ribbon-light)" stroke-width="1.25" stroke-linecap="round" />
-          <path d="M7,-1 C9,-7 16,-9 19,-4 C15,-2 11,0 7,-1 Z" fill="url(#moon-leaf-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.5" />
-          <path d="M13,-2 C18,1 22,5 17,7 C13,6 11,2 13,-2 Z" fill="url(#moon-leaf-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.5" />
-          <path d="M21,-5 C25,-10 32,-10 34,-5 C30,-3 25,-3 21,-5 Z" fill="url(#moon-leaf-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.5" />
-          <circle cx="27" cy="2" r="1.1" fill="var(--ribbon-light)" />
-        </g>
-      </defs>
+      <defs id="frame-defs"></defs>
     </svg>
 
-    <!-- Panoramic Cover + Celestial Crescent Moon & Botanical Filigree Frame -->
+    <!-- Panoramic Cover + Selectable Ornamental Frame (config.js -> frameStyle) -->
     <section class="hero-sheet glass">
       <div class="hero-stage">
         <div class="banner-ornament-wrap">
@@ -94,69 +55,7 @@
             </div>
           </div>
 
-          <!-- Luminous double celestial hairline border around banner -->
-          <div class="banner-frame-ring" aria-hidden="true"></div>
-
-          <!-- Top-center Crescent Moon + hanging 4-pointed star + symmetrical leafy sprigs -->
-          <svg class="moon-crown-top" viewBox="0 0 210 68" aria-hidden="true">
-            <!-- Left & right symmetrical botanical sprigs flanking the crescent -->
-            <use href="#leaf-sprig" transform="translate(88, 22) scale(-1.12, 1.08)" />
-            <use href="#leaf-sprig" transform="translate(122, 22) scale(1.12, 1.08)" />
-            <!-- Subtle cradling arc behind moon -->
-            <path d="M84,24 Q105,34 126,24" fill="none" stroke="var(--ribbon-light)" stroke-width="1.2" stroke-linecap="round" opacity="0.9" />
-            <!-- Upright Luminous Crescent Moon -->
-            <path d="M107,5 C96,6 90,17 95,27 C99,35 111,36 117,29 C110,31 102,27 100,20 C98,13 102,7 107,5 Z"
-              fill="url(#moon-leaf-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.85" stroke-linejoin="round" />
-            <!-- Hanging vertical star & stardust droplets below moon -->
-            <line x1="105" y1="33" x2="105" y2="41" stroke="var(--ribbon-light)" stroke-width="0.9" opacity="0.85" />
-            <use href="#celestial-star" transform="translate(105, 46) scale(0.95)" />
-            <circle cx="105" cy="57" r="1.4" fill="var(--ribbon-light)" />
-            <circle cx="105" cy="62.5" r="1" fill="var(--ribbon-mid)" />
-            <!-- Tiny side sparkles -->
-            <circle cx="48" cy="14" r="1.2" fill="#ffffff" />
-            <circle cx="162" cy="14" r="1.2" fill="#ffffff" />
-          </svg>
-
-          <!-- Top-left corner blossom + curled leaf vines & star -->
-          <svg class="moon-corner mc-tl" viewBox="0 0 78 78" aria-hidden="true">
-            <path d="M10,68 C9,44 13,22 25,15 C37,9 54,10 72,10" fill="none" stroke="var(--ribbon-light)" stroke-width="1.35" stroke-linecap="round" />
-            <use href="#leaf-sprig" transform="translate(30, 15) rotate(8) scale(0.95)" />
-            <use href="#leaf-sprig" transform="translate(15, 34) rotate(84) scale(0.9)" />
-            <use href="#moon-blossom" transform="translate(22, 22) scale(1.08)" />
-            <use href="#celestial-star" transform="translate(48, 8) scale(0.55)" />
-            <circle cx="12" cy="48" r="1.2" fill="#ffffff" />
-          </svg>
-
-          <!-- Top-right corner blossom + curled leaf vines & star -->
-          <svg class="moon-corner mc-tr" viewBox="0 0 78 78" aria-hidden="true">
-            <path d="M10,68 C9,44 13,22 25,15 C37,9 54,10 72,10" fill="none" stroke="var(--ribbon-light)" stroke-width="1.35" stroke-linecap="round" />
-            <use href="#leaf-sprig" transform="translate(30, 15) rotate(8) scale(0.95)" />
-            <use href="#leaf-sprig" transform="translate(15, 34) rotate(84) scale(0.9)" />
-            <use href="#moon-blossom" transform="translate(22, 22) scale(1.08)" />
-            <use href="#celestial-star" transform="translate(48, 8) scale(0.55)" />
-            <circle cx="12" cy="48" r="1.2" fill="#ffffff" />
-          </svg>
-
-          <!-- Bottom-right corner blossom + curled leaf vines & star -->
-          <svg class="moon-corner mc-br" viewBox="0 0 78 78" aria-hidden="true">
-            <path d="M10,68 C9,44 13,22 25,15 C37,9 54,10 72,10" fill="none" stroke="var(--ribbon-light)" stroke-width="1.35" stroke-linecap="round" />
-            <use href="#leaf-sprig" transform="translate(30, 15) rotate(8) scale(0.95)" />
-            <use href="#leaf-sprig" transform="translate(15, 34) rotate(84) scale(0.9)" />
-            <use href="#moon-blossom" transform="translate(22, 22) scale(1.08)" />
-            <use href="#celestial-star" transform="translate(48, 8) scale(0.55)" />
-          </svg>
-
-          <!-- Left & right side celestial 4-pointed star jewels -->
-          <svg class="moon-side ms-l" viewBox="0 0 22 44" aria-hidden="true">
-            <circle cx="11" cy="7" r="1.2" fill="var(--ribbon-light)" />
-            <use href="#celestial-star" transform="translate(11, 22) scale(0.82)" />
-            <circle cx="11" cy="37" r="1.2" fill="var(--ribbon-light)" />
-          </svg>
-          <svg class="moon-side ms-r" viewBox="0 0 22 44" aria-hidden="true">
-            <circle cx="11" cy="7" r="1.2" fill="var(--ribbon-light)" />
-            <use href="#celestial-star" transform="translate(11, 22) scale(0.82)" />
-            <circle cx="11" cy="37" r="1.2" fill="var(--ribbon-light)" />
-          </svg>
+          <div id="banner-ornaments"></div>
         </div>
       </div>
 
@@ -166,51 +65,15 @@
             <div class="avatar-frame">
               <img id="avatar-img" src=" " alt="Avatar Bảo Bảo" />
             </div>
-            <!-- Celestial double ring + 2 blossoms (10h & 4:30) + bottom 6h star & symmetrical crescent vines -->
-            <svg class="avatar-filigree" viewBox="0 0 176 176" aria-hidden="true">
-              <!-- Double luminous circular hairline rings -->
-              <circle cx="88" cy="88" r="73" fill="none" stroke="var(--ribbon-light)" stroke-width="1.6" opacity="0.96" />
-              <circle cx="88" cy="88" r="68.5" fill="none" stroke="var(--ribbon-light)" stroke-width="1.15" opacity="0.88" />
-              <circle cx="88" cy="88" r="70.8" fill="none" stroke="var(--ribbon-stroke)" stroke-width="0.7" opacity="0.65" />
-              <!-- Symmetrical bottom leaf vines cradling the 6 o'clock star -->
-              <use href="#leaf-sprig" transform="translate(76, 159) rotate(162) scale(1.05)" />
-              <use href="#leaf-sprig" transform="translate(100, 159) rotate(18) scale(1.05, -1.05)" />
-              <!-- Side leaf sprig near upper-right & left rim -->
-              <use href="#leaf-sprig" transform="translate(154, 108) rotate(-52) scale(0.85)" />
-              <use href="#leaf-sprig" transform="translate(22, 74) rotate(118) scale(0.82)" />
-              <!-- 2 signature 5-petal blossoms (upper-left ~10h & lower-right ~4:30) -->
-              <use href="#moon-blossom" transform="translate(30, 48) scale(1.02)" />
-              <use href="#moon-blossom" transform="translate(142, 134) scale(1.12)" />
-              <!-- Signature 6 o'clock celestial 4-pointed star -->
-              <use href="#celestial-star" transform="translate(88, 162) scale(1.1)" />
-              <!-- Subtle side stars & dust -->
-              <use href="#celestial-star" transform="translate(16, 98) scale(0.55)" />
-              <circle cx="62" cy="18" r="1.4" fill="#ffffff" />
-              <circle cx="132" cy="30" r="1.3" fill="var(--ribbon-light)" />
-              <circle cx="158" cy="76" r="1.2" fill="#ffffff" />
-              <circle cx="62" cy="156" r="1.3" fill="#ffffff" />
-              <circle cx="114" cy="156" r="1.3" fill="#ffffff" />
-            </svg>
+            <div id="avatar-ornaments"></div>
             <span class="presence-dot" id="status-dot" title="Trạng thái"></span>
           </div>
           <div class="identity-text">
             <div class="name-row">
               <h1 id="profile-name">Bảo Bảo</h1>
               <span class="handle-moon-wrap">
-                <svg class="handle-sprig hs-l" viewBox="0 0 38 30" aria-hidden="true">
-                  <use href="#leaf-sprig" transform="translate(36, 16) scale(-0.92, 0.92)" />
-                  <circle cx="6" cy="22" r="1.2" fill="#ffffff" />
-                </svg>
                 <span class="handle-crest" id="profile-handle">@lAngTuc0don</span>
-                <svg class="handle-sprig hs-r" viewBox="0 0 38 30" aria-hidden="true">
-                  <use href="#leaf-sprig" transform="translate(2, 16) scale(0.92, 0.92)" />
-                  <circle cx="32" cy="22" r="1.2" fill="#ffffff" />
-                </svg>
-                <svg class="handle-star-bottom" viewBox="0 0 36 22" aria-hidden="true">
-                  <use href="#celestial-star" transform="translate(18, 11) scale(0.85)" />
-                  <circle cx="7" cy="10" r="1.1" fill="var(--ribbon-light)" />
-                  <circle cx="29" cy="10" r="1.1" fill="var(--ribbon-light)" />
-                </svg>
+                <span id="handle-ornaments"></span>
               </span>
             </div>
             <p class="tagline" id="profile-tagline">Phát triển web, phần mềm &amp; thiết kế giao diện.</p>
@@ -412,6 +275,7 @@
 
   <script src="config.js"></script>
   <script src="script.js"></script>
+  <script src="frames.js"></script>
   <script src="theme-auto.js?v=2"></script>
   <script src="oneko.js"></script>
 </body>
