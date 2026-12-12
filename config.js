@@ -48,12 +48,20 @@ window.PROFILE_CONFIG = {
   musicFadeMs: 3200,
   music: [
     {
+      title: "23:40",
+      artist: "Hào",
+      duration: "03:44",
+      src: "assets/music/2340.mp3",
+      cover: ""
+    },
+    {
       title: "Time machine",
       artist: "mj apanay (ft. aren park)",
       duration: "03:46",
       src: "assets/music/time_machine.mp3",
       cover: "assets/timemachine.jpg"
     },
+
 
   ],
 
@@ -68,6 +76,8 @@ window.PROFILE_CONFIG = {
 
   // Kiểu khung: "moon" (trăng sao), "wave" (sóng & cánh hoa), "ribbon" (nơ ruy-băng), "floral" (hoa tối giản), "none" (trơn)
   frameStyle: "moon",
+  // Hiệu ứng động cho khung avatar: true (bật) hoặc false (tắt)
+  avatarFrameAnim: true,
 
   // Màu khung (để trống "" để tự động đổi màu theo ảnh; hoặc điền 1 mã hex như "#c46d7b", "#4e7a63", "#c29b57")
   frameColor: "",

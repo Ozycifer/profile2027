@@ -91,19 +91,21 @@
           <circle cx="88" cy="88" r="73" fill="none" stroke="var(--ribbon-light)" stroke-width="1.6" opacity="0.96" />
           <circle cx="88" cy="88" r="68.5" fill="none" stroke="var(--ribbon-light)" stroke-width="1.15" opacity="0.88" />
           <circle cx="88" cy="88" r="70.8" fill="none" stroke="var(--ribbon-stroke)" stroke-width="0.7" opacity="0.65" />
+          <circle class="af-sheen" cx="88" cy="88" r="73" pathLength="100" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="14 86" />
+          <circle class="af-sheen af-sheen-alt" cx="88" cy="88" r="68.5" pathLength="100" fill="none" stroke="var(--ribbon-light)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="9 91" />
           <use href="#leaf-sprig" transform="translate(76, 159) rotate(162) scale(1.05)" />
           <use href="#leaf-sprig" transform="translate(100, 159) rotate(18) scale(1.05, -1.05)" />
           <use href="#leaf-sprig" transform="translate(154, 108) rotate(-52) scale(0.85)" />
           <use href="#leaf-sprig" transform="translate(22, 74) rotate(118) scale(0.82)" />
-          <use href="#moon-blossom" transform="translate(30, 48) scale(1.02)" />
-          <use href="#moon-blossom" transform="translate(142, 134) scale(1.12)" />
-          <use href="#celestial-star" transform="translate(88, 162) scale(1.1)" />
-          <use href="#celestial-star" transform="translate(16, 98) scale(0.55)" />
-          <circle cx="62" cy="18" r="1.4" fill="#ffffff" />
-          <circle cx="132" cy="30" r="1.3" fill="var(--ribbon-light)" />
-          <circle cx="158" cy="76" r="1.2" fill="#ffffff" />
-          <circle cx="62" cy="156" r="1.3" fill="#ffffff" />
-          <circle cx="114" cy="156" r="1.3" fill="#ffffff" />
+          <g transform="translate(30, 48) scale(1.02)"><use href="#moon-blossom" class="af-sway" /></g>
+          <g transform="translate(142, 134) scale(1.12)"><use href="#moon-blossom" class="af-sway af-d2" /></g>
+          <g transform="translate(88, 162) scale(1.1)"><use href="#celestial-star" class="af-twinkle" /></g>
+          <g transform="translate(16, 98) scale(0.55)"><use href="#celestial-star" class="af-twinkle af-d2" /></g>
+          <circle class="af-sparkle" cx="62" cy="18" r="1.4" fill="#ffffff" />
+          <circle class="af-sparkle af-d1" cx="132" cy="30" r="1.3" fill="var(--ribbon-light)" />
+          <circle class="af-sparkle af-d2" cx="158" cy="76" r="1.2" fill="#ffffff" />
+          <circle class="af-sparkle af-d3" cx="62" cy="156" r="1.3" fill="#ffffff" />
+          <circle class="af-sparkle af-d1" cx="114" cy="156" r="1.3" fill="#ffffff" />
         </svg>`,
       handle: `
         <svg class="handle-sprig hs-l" viewBox="0 0 38 30" aria-hidden="true">
@@ -203,18 +205,23 @@
       avatar: `
         <svg class="avatar-filigree" viewBox="0 0 176 176" aria-hidden="true">
           <circle cx="88" cy="88" r="69.5" fill="none" stroke="var(--ribbon-light)" stroke-width="2" opacity="0.96" />
-          <path d="M88,14 C122,12 150,34 160,68 C166,94 156,128 134,148 C110,166 72,167 44,150 C18,132 10,96 18,62 C26,32 54,15 88,14 Z"
-            fill="none" stroke="var(--ribbon-stroke)" stroke-width="1.8" opacity="0.86" />
-          <path d="M88,16 C126,18 158,44 161,84 C163,118 140,152 104,160 C68,167 30,148 18,114 C8,82 22,40 52,22 C64,16 76,15 88,16 Z"
-            fill="none" stroke="var(--ribbon-light)" stroke-width="1.7" opacity="0.95" />
-          <path d="M120,23 C146,38 162,64 160,96" fill="none" stroke="url(#fw-strand-grad)" stroke-width="2" stroke-linecap="round" />
-          <path d="M126,151 C100,164 68,164 42,148" fill="none" stroke="url(#fw-strand-grad)" stroke-width="2" stroke-linecap="round" />
-          <use href="#fw-petal" transform="translate(132, 34) rotate(36) scale(0.86)" />
-          <use href="#fw-petal" transform="translate(154, 114) rotate(126) scale(0.88)" />
-          <use href="#fw-petal" transform="translate(136, 146) rotate(148) scale(0.8)" />
-          <use href="#fw-petal" transform="translate(22, 118) rotate(-142) scale(0.82)" />
-          <use href="#fw-blossom" transform="translate(30, 50) scale(0.95)" />
-          <use href="#fw-blossom" transform="translate(42, 144) scale(1.14)" />
+          <circle class="af-sheen" cx="88" cy="88" r="69.5" pathLength="100" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="14 86" />
+          <g class="af-spin-88">
+            <path d="M88,14 C122,12 150,34 160,68 C166,94 156,128 134,148 C110,166 72,167 44,150 C18,132 10,96 18,62 C26,32 54,15 88,14 Z"
+              fill="none" stroke="var(--ribbon-stroke)" stroke-width="1.8" opacity="0.86" />
+            <path d="M120,23 C146,38 162,64 160,96" fill="none" stroke="url(#fw-strand-grad)" stroke-width="2" stroke-linecap="round" />
+          </g>
+          <g class="af-spin-88-rev">
+            <path d="M88,16 C126,18 158,44 161,84 C163,118 140,152 104,160 C68,167 30,148 18,114 C8,82 22,40 52,22 C64,16 76,15 88,16 Z"
+              fill="none" stroke="var(--ribbon-light)" stroke-width="1.7" opacity="0.95" />
+            <path d="M126,151 C100,164 68,164 42,148" fill="none" stroke="url(#fw-strand-grad)" stroke-width="2" stroke-linecap="round" />
+          </g>
+          <g transform="translate(132, 34) rotate(36) scale(0.86)"><use href="#fw-petal" class="af-sway af-d1" /></g>
+          <g transform="translate(154, 114) rotate(126) scale(0.88)"><use href="#fw-petal" class="af-sway af-d2" /></g>
+          <g transform="translate(136, 146) rotate(148) scale(0.8)"><use href="#fw-petal" class="af-sway af-d3" /></g>
+          <g transform="translate(22, 118) rotate(-142) scale(0.82)"><use href="#fw-petal" class="af-sway" /></g>
+          <g transform="translate(30, 50) scale(0.95)"><use href="#fw-blossom" class="af-sway af-d1" /></g>
+          <g transform="translate(42, 144) scale(1.14)"><use href="#fw-blossom" class="af-sway af-d2" /></g>
         </svg>`,
       handle: `
         <svg class="handle-wave-ring" viewBox="0 0 210 46" preserveAspectRatio="none" aria-hidden="true">
@@ -311,12 +318,13 @@
           <circle cx="88" cy="88" r="72" fill="none" stroke="url(#fr-silk-grad)" stroke-width="5" />
           <circle cx="88" cy="88" r="74.6" fill="none" stroke="var(--ribbon-stroke)" stroke-width="1.05" />
           <circle cx="88" cy="88" r="69.4" fill="none" stroke="var(--ribbon-stroke)" stroke-width="0.95" />
+          <circle class="af-sheen" cx="88" cy="88" r="72" pathLength="100" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="15 85" opacity="0.88" />
           <path d="M155,74 C166,94 162,120 144,138 C134,148 122,154 108,158" fill="none" stroke="url(#fr-silk-grad)" stroke-width="5" stroke-linecap="round" />
           <path d="M155,74 C166,94 162,120 144,138 C134,148 122,154 108,158" fill="none" stroke="var(--ribbon-stroke)" stroke-width="0.95" stroke-linecap="round" />
-          <circle cx="114" cy="21" r="3.1" fill="var(--ribbon-pearl)" stroke="var(--ribbon-stroke)" stroke-width="0.95" />
-          <circle cx="152" cy="70" r="2.9" fill="var(--ribbon-pearl)" stroke="var(--ribbon-stroke)" stroke-width="0.95" />
-          <circle cx="115" cy="154" r="2.5" fill="var(--ribbon-pearl)" stroke="var(--ribbon-stroke)" stroke-width="0.9" />
-          <use href="#fr-bow-corner" transform="translate(41, 144) rotate(26) scale(1.06)" />
+          <circle class="af-sparkle" cx="114" cy="21" r="3.1" fill="var(--ribbon-pearl)" stroke="var(--ribbon-stroke)" stroke-width="0.95" />
+          <circle class="af-sparkle af-d1" cx="152" cy="70" r="2.9" fill="var(--ribbon-pearl)" stroke="var(--ribbon-stroke)" stroke-width="0.95" />
+          <circle class="af-sparkle af-d2" cx="115" cy="154" r="2.5" fill="var(--ribbon-pearl)" stroke="var(--ribbon-stroke)" stroke-width="0.9" />
+          <g transform="translate(41, 144) rotate(26) scale(1.06)"><use href="#fr-bow-corner" class="af-sway" /></g>
         </svg>`,
       handle: `
         <svg class="mini-bow mini-bow-l" viewBox="0 0 36 32" aria-hidden="true">
@@ -368,14 +376,17 @@
           <circle cx="80" cy="80" r="73" fill="none" stroke="var(--ribbon-light)" stroke-width="1.5" opacity="0.95" />
           <circle cx="80" cy="80" r="68.5" fill="none" stroke="var(--ribbon-light)" stroke-width="1" opacity="0.85" />
           <circle cx="80" cy="80" r="70.8" fill="none" stroke="var(--ribbon-stroke)" stroke-width="0.6" opacity="0.6" />
-          <use href="#ff-blossom" transform="translate(80, 9.5) scale(0.72)" />
-          <use href="#ff-blossom" transform="translate(80, 150.5) scale(0.72)" />
-          <use href="#ff-blossom" transform="translate(9.5, 80) scale(0.72)" />
-          <use href="#ff-blossom" transform="translate(150.5, 80) scale(0.72)" />
-          <circle cx="29" cy="29" r="1.4" fill="#ffffff" />
-          <circle cx="131" cy="29" r="1.4" fill="#ffffff" />
-          <circle cx="29" cy="131" r="1.4" fill="#ffffff" />
-          <circle cx="131" cy="131" r="1.4" fill="#ffffff" />
+          <circle class="af-sheen" cx="80" cy="80" r="73" pathLength="100" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-dasharray="13 87" />
+          <g class="af-spin-80">
+            <use href="#ff-blossom" transform="translate(80, 9.5) scale(0.72)" />
+            <use href="#ff-blossom" transform="translate(80, 150.5) scale(0.72)" />
+            <use href="#ff-blossom" transform="translate(9.5, 80) scale(0.72)" />
+            <use href="#ff-blossom" transform="translate(150.5, 80) scale(0.72)" />
+            <circle class="af-sparkle" cx="29" cy="29" r="1.4" fill="#ffffff" />
+            <circle class="af-sparkle af-d1" cx="131" cy="29" r="1.4" fill="#ffffff" />
+            <circle class="af-sparkle af-d2" cx="29" cy="131" r="1.4" fill="#ffffff" />
+            <circle class="af-sparkle af-d3" cx="131" cy="131" r="1.4" fill="#ffffff" />
+          </g>
         </svg>`,
       handle: ""
     },
@@ -387,6 +398,7 @@
       avatar: `
         <svg class="avatar-filigree" viewBox="0 0 160 160" aria-hidden="true">
           <circle cx="80" cy="80" r="70" fill="none" stroke="var(--ribbon-light)" stroke-width="2" opacity="0.92" />
+          <circle class="af-sheen" cx="80" cy="80" r="70" pathLength="100" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="15 85" />
         </svg>`,
       handle: ""
     }
@@ -407,6 +419,8 @@
     if (handleEl) handleEl.innerHTML = preset.handle;
 
     document.documentElement.dataset.frameStyle = key;
+    const animOn = window.PROFILE_CONFIG?.avatarFrameAnim !== false;
+    document.documentElement.dataset.avatarAnim = animOn ? "on" : "off";
     return key;
   }
 

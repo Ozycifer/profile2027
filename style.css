@@ -482,6 +482,113 @@ body {
   height: 100%;
   pointer-events: none;
   filter: drop-shadow(0 0 6px var(--ribbon-glow)) drop-shadow(0 3px 6px rgba(24, 34, 42, 0.24));
+  transition: transform 0.35s ease;
+}
+
+/* Subtle animated avatar frame effects (controlled by config.avatarFrameAnim) */
+[data-avatar-anim="on"] .avatar-filigree {
+  animation: af-glow 4.6s ease-in-out infinite;
+}
+
+[data-avatar-anim="on"] .avatar-ornament-wrap:hover .avatar-filigree {
+  transform: scale(1.03);
+}
+
+.af-sheen {
+  opacity: 0;
+}
+
+[data-avatar-anim="on"] .af-sheen {
+  opacity: 0.92;
+  animation: af-sheen 5.8s linear infinite;
+}
+
+[data-avatar-anim="on"] .af-sheen-alt {
+  opacity: 0.72;
+  animation: af-sheen 8.4s linear infinite reverse;
+}
+
+[data-avatar-anim="on"] .af-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: af-twinkle 3.2s ease-in-out infinite;
+}
+
+[data-avatar-anim="on"] .af-sway {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: af-sway 4.4s ease-in-out infinite;
+}
+
+[data-avatar-anim="on"] .af-sparkle {
+  animation: af-sparkle 2.8s ease-in-out infinite;
+}
+
+[data-avatar-anim="on"] .af-spin-88 {
+  transform-origin: 88px 88px;
+  animation: af-spin 24s linear infinite;
+}
+
+[data-avatar-anim="on"] .af-spin-88-rev {
+  transform-origin: 88px 88px;
+  animation: af-spin 30s linear infinite reverse;
+}
+
+[data-avatar-anim="on"] .af-spin-80 {
+  transform-origin: 80px 80px;
+  animation: af-spin 42s linear infinite;
+}
+
+.af-d1 { animation-delay: -0.9s; }
+.af-d2 { animation-delay: -1.8s; }
+.af-d3 { animation-delay: -2.6s; }
+
+@keyframes af-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 3px 6px rgba(24, 34, 42, 0.24));
+  }
+  50% {
+    filter: drop-shadow(0 0 13px var(--ribbon-glow)) drop-shadow(0 0 4px var(--ribbon-light)) drop-shadow(0 3px 6px rgba(24, 34, 42, 0.24));
+  }
+}
+
+@keyframes af-sheen {
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes af-twinkle {
+  0%, 100% { transform: scale(0.84) rotate(0deg); opacity: 0.78; }
+  50% { transform: scale(1.16) rotate(8deg); opacity: 1; }
+}
+
+@keyframes af-sway {
+  0%, 100% { transform: rotate(-4.5deg) scale(0.98); }
+  50% { transform: rotate(4.5deg) scale(1.04); }
+}
+
+@keyframes af-sparkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes af-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-avatar-anim="on"] .avatar-filigree,
+  [data-avatar-anim="on"] .af-sheen,
+  [data-avatar-anim="on"] .af-twinkle,
+  [data-avatar-anim="on"] .af-sway,
+  [data-avatar-anim="on"] .af-sparkle,
+  [data-avatar-anim="on"] .af-spin-88,
+  [data-avatar-anim="on"] .af-spin-88-rev,
+  [data-avatar-anim="on"] .af-spin-80 {
+    animation: none;
+  }
+  .af-sheen {
+    opacity: 0;
+  }
 }
 
 .presence-dot {
