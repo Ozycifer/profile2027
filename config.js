@@ -67,13 +67,13 @@ window.PROFILE_CONFIG = {
   },
 
   // Màu khung (để trống "" để tự động đổi màu theo ảnh; hoặc điền 1 mã hex như "#c46d7b", "#4e7a63", "#c29b57")
-  frameColor: "#0a0a2c",
+  frameColor: "",
 
   // Ảnh trong thư mục assets/
   images: {
-    background: "assets/alt-banner.jpg",
-    banner: "assets/alt-banner.jpg",
-    avatar: "assets/alt-avatar.jpg",
+    background: "assets/a22.jpg",
+    banner: "assets/a22.jpg",
+    avatar: "assets/a11.jpg",
     sideArt: "assets/art.jpg",
     sideArtCaption: "fig. 01 — thủy mặc liên hoa"
   },

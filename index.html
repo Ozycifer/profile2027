@@ -37,64 +37,51 @@
       </nav>
     </header>
 
-    <!-- Reusable watercolor wavy filigree, golden-center blossoms & floating sakura petals -->
+    <!-- Reusable celestial crescent moon, 4-pointed stars, leaf sprigs & 5-petal blossoms (auto-colored) -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
-        <radialGradient id="petal-blossom-grad" cx="50%" cy="85%" r="85%">
+        <radialGradient id="moon-blossom-grad" cx="50%" cy="82%" r="85%">
           <stop offset="0%" style="stop-color: var(--ribbon-mid)" />
-          <stop offset="52%" style="stop-color: var(--ribbon-light)" />
+          <stop offset="55%" style="stop-color: var(--ribbon-light)" />
           <stop offset="100%" stop-color="#ffffff" />
         </radialGradient>
-        <linearGradient id="floating-petal-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color: var(--ribbon-light)" />
-          <stop offset="52%" style="stop-color: var(--ribbon-mid)" />
-          <stop offset="100%" style="stop-color: var(--ribbon-jewel)" />
-        </linearGradient>
-        <linearGradient id="gold-strand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color: var(--ribbon-light)" />
-          <stop offset="50%" style="stop-color: var(--ribbon-jewel)" />
+        <linearGradient id="moon-leaf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="60%" style="stop-color: var(--ribbon-light)" />
           <stop offset="100%" style="stop-color: var(--ribbon-mid)" />
         </linearGradient>
 
-        <!-- 5-petal luminous white-blush blossom with warm golden center -->
-        <g id="floral-blossom">
-          <g fill="url(#petal-blossom-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.6" stroke-linejoin="round">
-            <path
-              d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.4 C-1.1,-12.5 0,-10.3 0,-10.3 C0,-10.3 1.1,-12.5 2.6,-11.4 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" />
-            <path
-              d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.4 C-1.1,-12.5 0,-10.3 0,-10.3 C0,-10.3 1.1,-12.5 2.6,-11.4 C5.4,-9.2 3.2,-4.4 0,-1.8 Z"
-              transform="rotate(72)" />
-            <path
-              d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.4 C-1.1,-12.5 0,-10.3 0,-10.3 C0,-10.3 1.1,-12.5 2.6,-11.4 C5.4,-9.2 3.2,-4.4 0,-1.8 Z"
-              transform="rotate(144)" />
-            <path
-              d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.4 C-1.1,-12.5 0,-10.3 0,-10.3 C0,-10.3 1.1,-12.5 2.6,-11.4 C5.4,-9.2 3.2,-4.4 0,-1.8 Z"
-              transform="rotate(216)" />
-            <path
-              d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.4 C-1.1,-12.5 0,-10.3 0,-10.3 C0,-10.3 1.1,-12.5 2.6,-11.4 C5.4,-9.2 3.2,-4.4 0,-1.8 Z"
-              transform="rotate(288)" />
-          </g>
-          <!-- Auto-colored blossom core & tiny stamens -->
-          <circle cx="0" cy="0" r="3.1" fill="var(--ribbon-jewel)" opacity="0.92" />
-          <circle cx="0" cy="0" r="1.4" fill="var(--ribbon-stroke)" />
-          <circle cx="0" cy="-3.4" r="0.65" fill="var(--ribbon-light)" />
-          <circle cx="3.2" cy="-1" r="0.65" fill="var(--ribbon-light)" />
-          <circle cx="2" cy="2.8" r="0.65" fill="var(--ribbon-light)" />
-          <circle cx="-2" cy="2.8" r="0.65" fill="var(--ribbon-light)" />
-          <circle cx="-3.2" cy="-1" r="0.65" fill="var(--ribbon-light)" />
+        <!-- Crisp 4-pointed celestial star -->
+        <g id="celestial-star">
+          <path d="M0,-8 Q0.8,-1.2 6.5,0 Q0.8,1.2 0,8 Q-0.8,1.2 -6.5,0 Q-0.8,-1.2 0,-8 Z"
+            fill="url(#moon-leaf-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.45" stroke-linejoin="round" />
         </g>
 
-        <!-- Single drifting sakura petal -->
-        <g id="floating-petal">
-          <path
-            d="M0,0 C-3,-3.2 -4.2,-8.8 -1.4,-11 C-0.5,-11.6 0,-10 0,-10 C0,-10 0.5,-11.6 1.4,-11 C4.2,-8.8 3,-3.2 0,0 Z"
-            fill="url(#floating-petal-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.45"
-            stroke-linejoin="round" />
+        <!-- Delicate 5-petal luminous moonlit blossom -->
+        <g id="moon-blossom">
+          <g fill="url(#moon-blossom-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.6" stroke-linejoin="round">
+            <path d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.2 C-1.1,-12.2 0,-10.2 0,-10.2 C0,-10.2 1.1,-12.2 2.6,-11.2 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" />
+            <path d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.2 C-1.1,-12.2 0,-10.2 0,-10.2 C0,-10.2 1.1,-12.2 2.6,-11.2 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" transform="rotate(72)" />
+            <path d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.2 C-1.1,-12.2 0,-10.2 0,-10.2 C0,-10.2 1.1,-12.2 2.6,-11.2 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" transform="rotate(144)" />
+            <path d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.2 C-1.1,-12.2 0,-10.2 0,-10.2 C0,-10.2 1.1,-12.2 2.6,-11.2 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" transform="rotate(216)" />
+            <path d="M0,-1.8 C-3.2,-4.4 -5.4,-9.2 -2.6,-11.2 C-1.1,-12.2 0,-10.2 0,-10.2 C0,-10.2 1.1,-12.2 2.6,-11.2 C5.4,-9.2 3.2,-4.4 0,-1.8 Z" transform="rotate(288)" />
+          </g>
+          <circle cx="0" cy="0" r="2.6" fill="var(--ribbon-jewel)" opacity="0.88" />
+          <circle cx="0" cy="0" r="1.1" fill="#ffffff" />
+        </g>
+
+        <!-- Graceful botanical leaf sprig (extends rightward from origin) -->
+        <g id="leaf-sprig">
+          <path d="M0,0 C10,-1 20,-4 30,-7" fill="none" stroke="var(--ribbon-light)" stroke-width="1.25" stroke-linecap="round" />
+          <path d="M7,-1 C9,-7 16,-9 19,-4 C15,-2 11,0 7,-1 Z" fill="url(#moon-leaf-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.5" />
+          <path d="M13,-2 C18,1 22,5 17,7 C13,6 11,2 13,-2 Z" fill="url(#moon-leaf-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.5" />
+          <path d="M21,-5 C25,-10 32,-10 34,-5 C30,-3 25,-3 21,-5 Z" fill="url(#moon-leaf-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.5" />
+          <circle cx="27" cy="2" r="1.1" fill="var(--ribbon-light)" />
         </g>
       </defs>
     </svg>
 
-    <!-- Panoramic Cover + Intertwined Wavy Filigree & Sakura Petals Frame -->
+    <!-- Panoramic Cover + Celestial Crescent Moon & Botanical Filigree Frame -->
     <section class="hero-sheet glass">
       <div class="hero-stage">
         <div class="banner-ornament-wrap">
@@ -107,76 +94,68 @@
             </div>
           </div>
 
-          <!-- Crisp luminous inner border -->
+          <!-- Luminous double celestial hairline border around banner -->
           <div class="banner-frame-ring" aria-hidden="true"></div>
 
-          <!-- Intertwined undulating white + champagne-gold + theme-accent wavy strands around all 4 edges -->
-          <svg class="banner-wave-frame" viewBox="0 0 900 264" preserveAspectRatio="none" aria-hidden="true">
-            <!-- Outer soft tinted accent wave -->
-            <path
-              d="M36,11 C130,3 215,19 315,10 C390,4 425,17 450,11 C475,5 520,18 615,10 C720,3 795,18 864,11 C884,11 892,26 892,48 C897,102 885,156 893,216 C893,239 884,253 864,253 C772,261 686,245 588,254 C486,261 402,246 300,254 C205,260 118,246 36,253 C16,253 7,239 7,216 C3,162 15,104 7,48 C7,26 16,11 36,11 Z"
-              fill="none" stroke="var(--ribbon-stroke)" stroke-width="1.9" opacity="0.85" />
-            <!-- Luminous pastel-tinted undulating wave -->
-            <path
-              d="M36,11 C118,19 208,3 310,12 C382,18 424,5 450,12 C476,19 528,4 622,12 C718,19 798,4 864,11 C883,12 891,28 891,48 C884,104 897,160 890,216 C889,238 882,252 864,253 C780,245 692,260 594,252 C494,245 404,260 302,252 C204,245 118,260 36,253 C17,252 9,238 9,216 C16,160 3,104 9,48 C10,28 17,12 36,11 Z"
-              fill="none" stroke="var(--ribbon-light)" stroke-width="2" opacity="0.96" />
-            <!-- Champagne-gold shimmer highlights weaving at intervals -->
-            <path d="M68,14 C122,4 176,5 228,13" fill="none" stroke="url(#gold-strand-grad)" stroke-width="2"
-              stroke-linecap="round" />
-            <path d="M652,13 C712,4 776,5 836,13" fill="none" stroke="url(#gold-strand-grad)" stroke-width="2"
-              stroke-linecap="round" />
-            <path d="M891,64 C897,108 886,154 892,198" fill="none" stroke="url(#gold-strand-grad)" stroke-width="1.8"
-              stroke-linecap="round" />
-            <path d="M510,252 C572,261 638,246 704,254" fill="none" stroke="url(#gold-strand-grad)" stroke-width="2"
-              stroke-linecap="round" />
-            <path d="M9,62 C3,106 14,150 8,194" fill="none" stroke="url(#gold-strand-grad)" stroke-width="1.8"
-              stroke-linecap="round" />
+          <!-- Top-center Crescent Moon + hanging 4-pointed star + symmetrical leafy sprigs -->
+          <svg class="moon-crown-top" viewBox="0 0 210 68" aria-hidden="true">
+            <!-- Left & right symmetrical botanical sprigs flanking the crescent -->
+            <use href="#leaf-sprig" transform="translate(88, 22) scale(-1.12, 1.08)" />
+            <use href="#leaf-sprig" transform="translate(122, 22) scale(1.12, 1.08)" />
+            <!-- Subtle cradling arc behind moon -->
+            <path d="M84,24 Q105,34 126,24" fill="none" stroke="var(--ribbon-light)" stroke-width="1.2" stroke-linecap="round" opacity="0.9" />
+            <!-- Upright Luminous Crescent Moon -->
+            <path d="M107,5 C96,6 90,17 95,27 C99,35 111,36 117,29 C110,31 102,27 100,20 C98,13 102,7 107,5 Z"
+              fill="url(#moon-leaf-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.85" stroke-linejoin="round" />
+            <!-- Hanging vertical star & stardust droplets below moon -->
+            <line x1="105" y1="33" x2="105" y2="41" stroke="var(--ribbon-light)" stroke-width="0.9" opacity="0.85" />
+            <use href="#celestial-star" transform="translate(105, 46) scale(0.95)" />
+            <circle cx="105" cy="57" r="1.4" fill="var(--ribbon-light)" />
+            <circle cx="105" cy="62.5" r="1" fill="var(--ribbon-mid)" />
+            <!-- Tiny side sparkles -->
+            <circle cx="48" cy="14" r="1.2" fill="#ffffff" />
+            <circle cx="162" cy="14" r="1.2" fill="#ffffff" />
           </svg>
 
-          <!-- Fixed-aspect blossoms & drifting petals (never stretched on mobile) -->
-          <!-- Top-left blossom + drifting petals -->
-          <svg class="wave-floral wf-tl" viewBox="0 0 74 66" aria-hidden="true">
-            <use href="#floating-petal" transform="translate(56, 16) rotate(48) scale(0.95)" />
-            <use href="#floating-petal" transform="translate(15, 42) rotate(-132) scale(0.8)" />
-            <circle cx="42" cy="11" r="1.4" fill="#ffffff" />
-            <circle cx="11" cy="24" r="1.2" fill="#fff2c4" />
-            <circle cx="48" cy="28" r="1.1" fill="#ffffff" />
-            <use href="#floral-blossom" transform="translate(26, 22) scale(1.18)" />
+          <!-- Top-left corner blossom + curled leaf vines & star -->
+          <svg class="moon-corner mc-tl" viewBox="0 0 78 78" aria-hidden="true">
+            <path d="M10,68 C9,44 13,22 25,15 C37,9 54,10 72,10" fill="none" stroke="var(--ribbon-light)" stroke-width="1.35" stroke-linecap="round" />
+            <use href="#leaf-sprig" transform="translate(30, 15) rotate(8) scale(0.95)" />
+            <use href="#leaf-sprig" transform="translate(15, 34) rotate(84) scale(0.9)" />
+            <use href="#moon-blossom" transform="translate(22, 22) scale(1.08)" />
+            <use href="#celestial-star" transform="translate(48, 8) scale(0.55)" />
+            <circle cx="12" cy="48" r="1.2" fill="#ffffff" />
           </svg>
 
-          <!-- Top-center blossom + flanking petals -->
-          <svg class="wave-floral wf-tc" viewBox="0 0 130 40" aria-hidden="true">
-            <use href="#floating-petal" transform="translate(26, 22) rotate(-72) scale(0.88)" />
-            <use href="#floating-petal" transform="translate(104, 22) rotate(72) scale(0.88)" />
-            <circle cx="44" cy="23" r="1.3" fill="#ffffff" />
-            <circle cx="86" cy="23" r="1.3" fill="#ffffff" />
-            <circle cx="65" cy="33" r="1.1" fill="#fff2c4" />
-            <use href="#floral-blossom" transform="translate(65, 19) scale(1.06)" />
+          <!-- Top-right corner blossom + curled leaf vines & star -->
+          <svg class="moon-corner mc-tr" viewBox="0 0 78 78" aria-hidden="true">
+            <path d="M10,68 C9,44 13,22 25,15 C37,9 54,10 72,10" fill="none" stroke="var(--ribbon-light)" stroke-width="1.35" stroke-linecap="round" />
+            <use href="#leaf-sprig" transform="translate(30, 15) rotate(8) scale(0.95)" />
+            <use href="#leaf-sprig" transform="translate(15, 34) rotate(84) scale(0.9)" />
+            <use href="#moon-blossom" transform="translate(22, 22) scale(1.08)" />
+            <use href="#celestial-star" transform="translate(48, 8) scale(0.55)" />
+            <circle cx="12" cy="48" r="1.2" fill="#ffffff" />
           </svg>
 
-          <!-- Top-right drifting petals & sparkles -->
-          <svg class="wave-floral wf-tr" viewBox="0 0 68 68" aria-hidden="true">
-            <use href="#floating-petal" transform="translate(26, 16) rotate(-54) scale(0.88)" />
-            <use href="#floating-petal" transform="translate(53, 30) rotate(28) scale(0.92)" />
-            <use href="#floating-petal" transform="translate(56, 52) rotate(138) scale(0.75)" />
-            <circle cx="42" cy="14" r="1.4" fill="#ffffff" />
-            <circle cx="58" cy="40" r="1.1" fill="#fff2c4" />
+          <!-- Bottom-right corner blossom + curled leaf vines & star -->
+          <svg class="moon-corner mc-br" viewBox="0 0 78 78" aria-hidden="true">
+            <path d="M10,68 C9,44 13,22 25,15 C37,9 54,10 72,10" fill="none" stroke="var(--ribbon-light)" stroke-width="1.35" stroke-linecap="round" />
+            <use href="#leaf-sprig" transform="translate(30, 15) rotate(8) scale(0.95)" />
+            <use href="#leaf-sprig" transform="translate(15, 34) rotate(84) scale(0.9)" />
+            <use href="#moon-blossom" transform="translate(22, 22) scale(1.08)" />
+            <use href="#celestial-star" transform="translate(48, 8) scale(0.55)" />
           </svg>
 
-          <!-- Bottom-right blossom + drifting petals -->
-          <svg class="wave-floral wf-br" viewBox="0 0 74 66" aria-hidden="true">
-            <use href="#floating-petal" transform="translate(16, 48) rotate(-118) scale(0.95)" />
-            <use href="#floating-petal" transform="translate(58, 22) rotate(28) scale(0.85)" />
-            <circle cx="32" cy="54" r="1.3" fill="#ffffff" />
-            <circle cx="62" cy="36" r="1.2" fill="#fff2c4" />
-            <use href="#floral-blossom" transform="translate(48, 42) scale(1.16)" />
+          <!-- Left & right side celestial 4-pointed star jewels -->
+          <svg class="moon-side ms-l" viewBox="0 0 22 44" aria-hidden="true">
+            <circle cx="11" cy="7" r="1.2" fill="var(--ribbon-light)" />
+            <use href="#celestial-star" transform="translate(11, 22) scale(0.82)" />
+            <circle cx="11" cy="37" r="1.2" fill="var(--ribbon-light)" />
           </svg>
-
-          <!-- Lower-left drifting petal along bottom edge -->
-          <svg class="wave-floral wf-bl" viewBox="0 0 54 34" aria-hidden="true">
-            <use href="#floating-petal" transform="translate(28, 22) rotate(116) scale(0.95)" />
-            <circle cx="14" cy="16" r="1.3" fill="#ffffff" />
-            <circle cx="42" cy="14" r="1.1" fill="#fff2c4" />
+          <svg class="moon-side ms-r" viewBox="0 0 22 44" aria-hidden="true">
+            <circle cx="11" cy="7" r="1.2" fill="var(--ribbon-light)" />
+            <use href="#celestial-star" transform="translate(11, 22) scale(0.82)" />
+            <circle cx="11" cy="37" r="1.2" fill="var(--ribbon-light)" />
           </svg>
         </div>
       </div>
@@ -187,66 +166,50 @@
             <div class="avatar-frame">
               <img id="avatar-img" src=" " alt="Avatar Bảo Bảo" />
             </div>
-            <!-- Intertwined wavy circular frame + 2 golden-center blossoms (10h & 7:30) + floating petals -->
+            <!-- Celestial double ring + 2 blossoms (10h & 4:30) + bottom 6h star & symmetrical crescent vines -->
             <svg class="avatar-filigree" viewBox="0 0 176 176" aria-hidden="true">
-              <!-- Crisp luminous tinted inner ring -->
-              <circle cx="88" cy="88" r="69.5" fill="none" stroke="var(--ribbon-light)" stroke-width="2" opacity="0.96" />
-              <!-- Undulating outer theme-accent strand -->
-              <path
-                d="M88,14 C122,12 150,34 160,68 C166,94 156,128 134,148 C110,166 72,167 44,150 C18,132 10,96 18,62 C26,32 54,15 88,14 Z"
-                fill="none" stroke="var(--ribbon-stroke)" stroke-width="1.8" opacity="0.86" />
-              <!-- Undulating luminous tinted & accent weaving strands -->
-              <path
-                d="M88,16 C126,18 158,44 161,84 C163,118 140,152 104,160 C68,167 30,148 18,114 C8,82 22,40 52,22 C64,16 76,15 88,16 Z"
-                fill="none" stroke="var(--ribbon-light)" stroke-width="1.7" opacity="0.95" />
-              <path d="M120,23 C146,38 162,64 160,96" fill="none" stroke="url(#gold-strand-grad)" stroke-width="2"
-                stroke-linecap="round" />
-              <path d="M126,151 C100,164 68,164 42,148" fill="none" stroke="url(#gold-strand-grad)" stroke-width="2"
-                stroke-linecap="round" />
-              <path d="M17,98 C14,68 26,40 48,25" fill="none" stroke="url(#gold-strand-grad)" stroke-width="1.8"
-                stroke-linecap="round" />
-              <!-- Floating sakura petals drifting around ring -->
-              <use href="#floating-petal" transform="translate(132, 34) rotate(36) scale(0.86)" />
-              <use href="#floating-petal" transform="translate(154, 114) rotate(126) scale(0.88)" />
-              <use href="#floating-petal" transform="translate(136, 146) rotate(148) scale(0.8)" />
-              <use href="#floating-petal" transform="translate(22, 118) rotate(-142) scale(0.82)" />
-              <!-- Luminous stardust specks -->
-              <circle cx="72" cy="14" r="1.4" fill="#ffffff" />
-              <circle cx="152" cy="60" r="1.3" fill="#fff2c4" />
-              <circle cx="148" cy="134" r="1.4" fill="#ffffff" />
-              <circle cx="88" cy="162" r="1.3" fill="#fff2c4" />
-              <circle cx="18" cy="88" r="1.3" fill="#ffffff" />
-              <!-- 2 signature 5-petal golden-center blossoms (upper-left ~10h & lower-left ~7:30) -->
-              <use href="#floral-blossom" transform="translate(30, 50) scale(0.95)" />
-              <use href="#floral-blossom" transform="translate(42, 144) scale(1.14)" />
+              <!-- Double luminous circular hairline rings -->
+              <circle cx="88" cy="88" r="73" fill="none" stroke="var(--ribbon-light)" stroke-width="1.6" opacity="0.96" />
+              <circle cx="88" cy="88" r="68.5" fill="none" stroke="var(--ribbon-light)" stroke-width="1.15" opacity="0.88" />
+              <circle cx="88" cy="88" r="70.8" fill="none" stroke="var(--ribbon-stroke)" stroke-width="0.7" opacity="0.65" />
+              <!-- Symmetrical bottom leaf vines cradling the 6 o'clock star -->
+              <use href="#leaf-sprig" transform="translate(76, 159) rotate(162) scale(1.05)" />
+              <use href="#leaf-sprig" transform="translate(100, 159) rotate(18) scale(1.05, -1.05)" />
+              <!-- Side leaf sprig near upper-right & left rim -->
+              <use href="#leaf-sprig" transform="translate(154, 108) rotate(-52) scale(0.85)" />
+              <use href="#leaf-sprig" transform="translate(22, 74) rotate(118) scale(0.82)" />
+              <!-- 2 signature 5-petal blossoms (upper-left ~10h & lower-right ~4:30) -->
+              <use href="#moon-blossom" transform="translate(30, 48) scale(1.02)" />
+              <use href="#moon-blossom" transform="translate(142, 134) scale(1.12)" />
+              <!-- Signature 6 o'clock celestial 4-pointed star -->
+              <use href="#celestial-star" transform="translate(88, 162) scale(1.1)" />
+              <!-- Subtle side stars & dust -->
+              <use href="#celestial-star" transform="translate(16, 98) scale(0.55)" />
+              <circle cx="62" cy="18" r="1.4" fill="#ffffff" />
+              <circle cx="132" cy="30" r="1.3" fill="var(--ribbon-light)" />
+              <circle cx="158" cy="76" r="1.2" fill="#ffffff" />
+              <circle cx="62" cy="156" r="1.3" fill="#ffffff" />
+              <circle cx="114" cy="156" r="1.3" fill="#ffffff" />
             </svg>
             <span class="presence-dot" id="status-dot" title="Trạng thái"></span>
           </div>
           <div class="identity-text">
             <div class="name-row">
               <h1 id="profile-name">Bảo Bảo</h1>
-              <span class="handle-wave-wrap">
-                <svg class="handle-wave-ring" viewBox="0 0 210 46" preserveAspectRatio="none" aria-hidden="true">
-                  <path
-                    d="M24,6 C68,2 142,10 186,6 C200,6 205,15 205,23 C205,31 200,40 186,40 C142,44 68,36 24,40 C10,40 5,31 5,23 C5,15 10,6 24,6 Z"
-                    fill="none" stroke="var(--ribbon-stroke)" stroke-width="1.6" opacity="0.85" />
-                  <path
-                    d="M24,7 C72,11 138,3 186,7 C198,7 204,16 204,23 C204,30 198,39 186,39 C138,35 72,43 24,39 C12,39 6,30 6,23 C6,16 12,7 24,7 Z"
-                    fill="none" stroke="var(--ribbon-light)" stroke-width="1.6" opacity="0.95" />
-                  <path d="M44,6 C78,3 114,4 148,7" fill="none" stroke="url(#gold-strand-grad)" stroke-width="1.6"
-                    stroke-linecap="round" />
-                  <path d="M62,40 C98,43 136,42 168,39" fill="none" stroke="url(#gold-strand-grad)" stroke-width="1.6"
-                    stroke-linecap="round" />
-                </svg>
-                <svg class="handle-petal-l" viewBox="0 0 28 28" aria-hidden="true">
-                  <use href="#floating-petal" transform="translate(15, 20) rotate(-32) scale(0.95)" />
-                  <circle cx="7" cy="14" r="1.2" fill="#ffffff" />
+              <span class="handle-moon-wrap">
+                <svg class="handle-sprig hs-l" viewBox="0 0 38 30" aria-hidden="true">
+                  <use href="#leaf-sprig" transform="translate(36, 16) scale(-0.92, 0.92)" />
+                  <circle cx="6" cy="22" r="1.2" fill="#ffffff" />
                 </svg>
                 <span class="handle-crest" id="profile-handle">@lAngTuc0don</span>
-                <svg class="handle-blossom-r" viewBox="0 0 32 32" aria-hidden="true">
-                  <use href="#floral-blossom" transform="translate(15, 16) scale(0.82)" />
-                  <circle cx="27" cy="12" r="1.2" fill="#ffffff" />
-                  <circle cx="25" cy="23" r="1.1" fill="#fff2c4" />
+                <svg class="handle-sprig hs-r" viewBox="0 0 38 30" aria-hidden="true">
+                  <use href="#leaf-sprig" transform="translate(2, 16) scale(0.92, 0.92)" />
+                  <circle cx="32" cy="22" r="1.2" fill="#ffffff" />
+                </svg>
+                <svg class="handle-star-bottom" viewBox="0 0 36 22" aria-hidden="true">
+                  <use href="#celestial-star" transform="translate(18, 11) scale(0.85)" />
+                  <circle cx="7" cy="10" r="1.1" fill="var(--ribbon-light)" />
+                  <circle cx="29" cy="10" r="1.1" fill="var(--ribbon-light)" />
                 </svg>
               </span>
             </div>
