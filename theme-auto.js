@@ -171,31 +171,36 @@
   function applyPalette(palette) {
     if (!palette) return;
     const root = document.documentElement.style;
-    root.setProperty("--ink", palette.ink);
-    root.setProperty("--ink-soft", palette.inkSoft);
-    root.setProperty("--ink-muted", palette.inkMuted);
-    root.setProperty("--accent", palette.accent);
-    root.setProperty("--accent-deep", palette.accentDeep);
-    root.setProperty("--accent-soft", palette.accentSoft);
-    root.setProperty("--seal", palette.seal);
-    root.setProperty("--seal-glow", palette.sealGlow);
-    root.setProperty("--stage-from", palette.stageFrom);
-    root.setProperty("--stage-to", palette.stageTo);
-    root.setProperty("--glass-bg", palette.glassBg);
-    root.setProperty("--glass-strong", palette.glassStrong);
-    root.setProperty("--glass-tint", palette.glassTint);
-    root.setProperty("--glass-border", palette.glassBorder);
-    root.setProperty("--glass-line", palette.glassLine);
-    root.setProperty("--shadow-color", palette.shadowColor);
-    root.setProperty("--page-bg", palette.pageBg);
-    root.setProperty("--ribbon-light", palette.ribbonLight);
-    root.setProperty("--ribbon-mid", palette.ribbonMid);
-    root.setProperty("--ribbon-deep", palette.ribbonDeep);
-    root.setProperty("--ribbon-stroke", palette.ribbonStroke);
-    root.setProperty("--ribbon-fold", palette.ribbonFold);
-    root.setProperty("--ribbon-jewel", palette.ribbonJewel);
-    root.setProperty("--ribbon-pearl", palette.ribbonPearl);
-    root.setProperty("--ribbon-glow", palette.ribbonGlow);
+    const map = [
+      ["--ink", palette.ink],
+      ["--ink-soft", palette.inkSoft],
+      ["--ink-muted", palette.inkMuted],
+      ["--accent", palette.accent],
+      ["--accent-deep", palette.accentDeep],
+      ["--accent-soft", palette.accentSoft],
+      ["--seal", palette.seal],
+      ["--seal-glow", palette.sealGlow],
+      ["--stage-from", palette.stageFrom],
+      ["--stage-to", palette.stageTo],
+      ["--glass-bg", palette.glassBg],
+      ["--glass-strong", palette.glassStrong],
+      ["--glass-tint", palette.glassTint],
+      ["--glass-border", palette.glassBorder],
+      ["--glass-line", palette.glassLine],
+      ["--shadow-color", palette.shadowColor],
+      ["--page-bg", palette.pageBg],
+      ["--ribbon-light", palette.ribbonLight],
+      ["--ribbon-mid", palette.ribbonMid],
+      ["--ribbon-deep", palette.ribbonDeep],
+      ["--ribbon-stroke", palette.ribbonStroke],
+      ["--ribbon-fold", palette.ribbonFold],
+      ["--ribbon-jewel", palette.ribbonJewel],
+      ["--ribbon-pearl", palette.ribbonPearl],
+      ["--ribbon-glow", palette.ribbonGlow],
+    ];
+    for (const [k, v] of map) {
+      if (v) root.setProperty(k, v);
+    }
   }
 
   function hexToHsl(hex) {
@@ -207,13 +212,13 @@
 
   function applyCustomFrameTint(palette) {
     const custom = window.PROFILE_CONFIG?.frameColor;
-    if (!custom || !palette) return palette;
+    if (!custom) return palette;
     const hsl = hexToHsl(custom);
     if (!hsl) return palette;
     const h = Math.round(hsl[0]);
     const s = Math.round(clamp(hsl[1] * 100, 26, 62));
     return {
-      ...palette,
+      ...(palette || {}),
       ribbonLight: `hsl(${h}, ${Math.min(55, s + 8)}%, 95%)`,
       ribbonMid: `hsl(${h}, ${Math.min(48, s + 2)}%, 83%)`,
       ribbonDeep: `hsl(${h}, ${Math.min(44, s)}%, 68%)`,

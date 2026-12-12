@@ -219,80 +219,73 @@ body {
   display: block;
 }
 
-/* Shaded tinted silk double ribbon frame around banner */
+/* Crisp luminous inner border around banner */
 .banner-frame-ring {
   position: absolute;
-  inset: -5px;
-  border-radius: 29px;
-  border: 2px solid var(--ribbon-light);
+  inset: -2px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
   box-shadow:
-    0 0 0 1px var(--ribbon-stroke),
     0 0 14px var(--ribbon-glow),
-    0 5px 18px var(--shadow-color),
-    inset 0 0 0 2.5px var(--ribbon-mid),
-    inset 0 0 0 4.5px var(--ribbon-light),
-    inset 0 0 0 5.5px var(--ribbon-stroke);
+    0 5px 18px var(--shadow-color);
   pointer-events: none;
   z-index: 3;
 }
 
-.banner-ribbon-top {
+/* Full-perimeter undulating white + gold + accent wave overlay */
+.banner-wave-frame {
   position: absolute;
-  top: -22px;
+  inset: -11px;
+  width: calc(100% + 22px);
+  height: calc(100% + 22px);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.78)) drop-shadow(0 2px 6px rgba(24, 34, 42, 0.22));
+}
+
+/* Fixed-aspect blossoms & drifting petals */
+.wave-floral {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 5px rgba(24, 34, 42, 0.24));
+}
+
+.wf-tl {
+  top: -18px;
+  left: -16px;
+  width: 72px;
+  height: 64px;
+}
+
+.wf-tc {
+  top: -19px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(380px, 78%);
-  height: 44px;
-  pointer-events: none;
-  z-index: 5;
-  filter: drop-shadow(0 0 6px var(--ribbon-glow)) drop-shadow(0 3px 5px rgba(24, 34, 42, 0.2));
+  width: 130px;
+  height: 40px;
 }
 
-.ribbon-corner {
-  position: absolute;
-  width: 68px;
-  height: 68px;
-  pointer-events: none;
-  z-index: 5;
-  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 2px 5px rgba(24, 34, 42, 0.22));
+.wf-tr {
+  top: -14px;
+  right: -14px;
+  width: 66px;
+  height: 66px;
 }
 
-.rc-tl {
-  top: -15px;
-  left: -15px;
+.wf-br {
+  bottom: -18px;
+  right: -16px;
+  width: 72px;
+  height: 64px;
 }
 
-.rc-tr {
-  top: -15px;
-  right: -15px;
-  transform: scaleX(-1);
+.wf-bl {
+  bottom: -17px;
+  left: 34%;
+  width: 54px;
+  height: 34px;
 }
-
-.rc-bl {
-  bottom: -15px;
-  left: -15px;
-  transform: scaleY(-1);
-}
-
-.rc-br {
-  bottom: -15px;
-  right: -15px;
-  transform: scale(-1, -1);
-}
-
-.banner-side {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 18px;
-  height: 42px;
-  pointer-events: none;
-  z-index: 5;
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.2));
-}
-
-.side-l { left: -12px; }
-.side-r { right: -12px; }
 
 .cover-shade {
   position: absolute;
@@ -416,14 +409,27 @@ body {
   line-height: 1.2;
 }
 
-/* Silk-bow flanked ornamental handle nameplate (nekomacore style) */
-.handle-ribbon-wrap {
+/* Wavy floral handle nameplate (matching watercolor petal reference) */
+.handle-wave-wrap {
   position: relative;
   display: inline-flex;
   align-items: center;
+  padding: 5px 8px;
+}
+
+.handle-wave-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 4px rgba(24, 34, 42, 0.2));
 }
 
 .handle-crest {
+  position: relative;
+  z-index: 1;
   font-family: "Newsreader", Georgia, serif;
   font-style: italic;
   font-size: 0.94rem;
@@ -431,29 +437,33 @@ body {
   background: linear-gradient(135deg, var(--stage-from), var(--stage-to));
   padding: 4px 18px;
   border-radius: 999px;
-  border: 1.5px solid var(--ribbon-light);
-  box-shadow:
-    0 0 0 1px var(--ribbon-stroke),
-    0 0 10px var(--ribbon-glow),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 12px var(--shadow-color);
   transition: background 0.35s ease;
 }
 
-.mini-bow {
+.handle-petal-l {
   position: absolute;
-  width: 30px;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
   height: 26px;
   pointer-events: none;
-  z-index: 2;
-  filter: drop-shadow(0 0 4px var(--ribbon-glow)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.25));
+  z-index: 3;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.85));
 }
 
-.mini-bow-l {
-  left: -15px;
-}
-
-.mini-bow-r {
-  right: -15px;
+.handle-blossom-r {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-52%);
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.85)) drop-shadow(0 1px 3px rgba(24, 34, 42, 0.22));
 }
 
 .tagline {
@@ -1270,33 +1280,21 @@ body {
   }
 
   .banner-frame-ring {
-    inset: -4px;
-    border-radius: 22px;
+    inset: -2px;
+    border-radius: 20px;
   }
 
-  .banner-ribbon-top {
-    top: -17px;
-    width: min(230px, 76%);
-    height: 32px;
+  .banner-wave-frame {
+    inset: -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 16px);
   }
 
-  .ribbon-corner {
-    width: 46px;
-    height: 46px;
-  }
-
-  .rc-tl { top: -10px; left: -10px; }
-  .rc-tr { top: -10px; right: -10px; }
-  .rc-bl { bottom: -10px; left: -10px; }
-  .rc-br { bottom: -10px; right: -10px; }
-
-  .banner-side {
-    width: 14px;
-    height: 30px;
-  }
-
-  .side-l { left: -9px; }
-  .side-r { right: -9px; }
+  .wf-tl { top: -13px; left: -12px; width: 52px; height: 46px; }
+  .wf-tc { top: -15px; width: 98px; height: 32px; }
+  .wf-tr { top: -10px; right: -10px; width: 48px; height: 48px; }
+  .wf-br { bottom: -13px; right: -12px; width: 52px; height: 46px; }
+  .wf-bl { display: none; }
 
   .cover-meta {
     display: none;

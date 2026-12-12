@@ -66,8 +66,8 @@ window.PROFILE_CONFIG = {
     message: "Sẵn sàng trao đổi công việc và dự án."
   },
 
-  // Màu khung ruy-băng (để trống "" để tự động đổi màu theo ảnh; hoặc điền mã hex như "#c46d7b", "#4e7a63", "#c29b57")
-  frameColor: "",
+  // Màu khung (để trống "" để tự động đổi màu theo ảnh; hoặc điền 1 mã hex như "#c46d7b", "#4e7a63", "#c29b57")
+  frameColor: "#0a0a2c",
 
   // Ảnh trong thư mục assets/
   images: {
