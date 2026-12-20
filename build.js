@@ -75,7 +75,11 @@ function copyDir(src, dest) {
 }
 
 function build() {
-  fs.rmSync(DIST, { recursive: true, force: true });
+  try {
+    fs.rmSync(DIST, { recursive: true, force: true });
+  } catch (err) {
+    if (err.code !== "EPERM" && err.code !== "EBUSY") throw err;
+  }
   fs.mkdirSync(DIST, { recursive: true });
 
   // 1. Minify CSS

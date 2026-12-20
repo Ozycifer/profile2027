@@ -74,8 +74,8 @@ window.PROFILE_CONFIG = {
     message: "Sẵn sàng trao đổi công việc và dự án."
   },
 
-  // Kiểu khung: "moon" (trăng sao), "wave" (sóng & cánh hoa), "ribbon" (nơ ruy-băng), "floral" (hoa tối giản), "none" (trơn)
-  frameStyle: "moon",
+  // Kiểu khung: "fan" (quạt cổ phong & tua rua), "moon" (trăng sao), "wave" (sóng & cánh hoa), "ribbon" (nơ ruy-băng), "floral" (hoa tối giản), "none" (trơn)
+  frameStyle: "fan",
   // Hiệu ứng động cho khung avatar: true (bật) hoặc false (tắt)
   avatarFrameAnim: true,
 
@@ -84,9 +84,9 @@ window.PROFILE_CONFIG = {
 
   // Ảnh trong thư mục assets/
   images: {
-    background: "assets/a22.jpg",
-    banner: "assets/a22.jpg",
-    avatar: "assets/a11.jpg",
+    background: "assets/hehe.jpg",
+    banner: "assets/hehe.jpg",
+    avatar: "assets/he.jpg",
     sideArt: "assets/art.jpg",
     sideArtCaption: "fig. 01 — thủy mặc liên hoa"
   },

@@ -263,6 +263,81 @@ body {
     0 6px 18px var(--shadow-color);
 }
 
+.banner-frame-ring.ring-fan {
+  inset: -6px;
+  border-radius: 30px;
+  border: 3.5px solid var(--ribbon-mid);
+  box-shadow:
+    0 0 0 1.2px var(--ribbon-stroke),
+    0 0 15px var(--ribbon-glow),
+    inset 0 0 0 1.3px var(--ribbon-light),
+    inset 0 0 0 3.2px var(--ribbon-stroke),
+    inset 0 0 0 4.6px var(--ribbon-light),
+    0 7px 20px var(--shadow-color);
+}
+
+/* Preset 6 (fan): Antique folding fan, metallic scrollwork & hanging tassels */
+.fan-crown-top {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 230px;
+  height: 56px;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px var(--ribbon-glow)) drop-shadow(0 2px 5px rgba(24, 34, 42, 0.34));
+}
+
+.fan-crown-bottom {
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 2px 4px rgba(24, 34, 42, 0.3));
+}
+
+.fan-corner-top {
+  position: absolute;
+  top: -12px;
+  width: 86px;
+  height: 126px;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 2px 5px rgba(24, 34, 42, 0.32));
+}
+
+.fct-l { left: -12px; }
+.fct-r { right: -12px; transform: scaleX(-1); }
+
+.fan-corner-bot {
+  position: absolute;
+  bottom: -12px;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 0 5px var(--ribbon-glow)) drop-shadow(0 2px 5px rgba(24, 34, 42, 0.3));
+}
+
+.fcb-l { left: -12px; transform: scaleY(-1); }
+.fcb-r { right: -12px; transform: scale(-1, -1); }
+
+.fan-avatar-svg {
+  overflow: visible;
+}
+
+[data-frame-style="fan"] .identity-bar {
+  padding-bottom: 32px;
+}
+
 /* Preset 1 (moon): Crescent moon + 4-pointed stars + botanical sprigs */
 .moon-crown-top {
   position: absolute;
@@ -520,6 +595,12 @@ body {
   animation: af-sway 4.4s ease-in-out infinite;
 }
 
+[data-avatar-anim="on"] .fa-tassel-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: fa-tassel-sway 3.8s ease-in-out infinite;
+}
+
 [data-avatar-anim="on"] .af-sparkle {
   animation: af-sparkle 2.8s ease-in-out infinite;
 }
@@ -566,6 +647,11 @@ body {
   50% { transform: rotate(4.5deg) scale(1.04); }
 }
 
+@keyframes fa-tassel-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
 @keyframes af-sparkle {
   0%, 100% { opacity: 0.3; }
   50% { opacity: 1; }
@@ -580,6 +666,7 @@ body {
   [data-avatar-anim="on"] .af-sheen,
   [data-avatar-anim="on"] .af-twinkle,
   [data-avatar-anim="on"] .af-sway,
+  [data-avatar-anim="on"] .fa-tassel-sway,
   [data-avatar-anim="on"] .af-sparkle,
   [data-avatar-anim="on"] .af-spin-88,
   [data-avatar-anim="on"] .af-spin-88-rev,
@@ -738,6 +825,45 @@ body {
 
 .mini-bow-l { left: -18px; }
 .mini-bow-r { right: -18px; }
+
+/* Fan handle nameplate studs & mini hanging tassels */
+[data-frame-style="fan"] .handle-crest {
+  padding: 4px 24px;
+  border: 2px solid var(--ribbon-mid);
+  box-shadow:
+    0 0 0 1px var(--ribbon-stroke),
+    0 0 12px var(--ribbon-glow),
+    inset 0 0 0 1.2px var(--ribbon-light),
+    inset 0 0 0 2.8px var(--ribbon-stroke);
+}
+
+.fan-handle-stud {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 13px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 1px 3px rgba(24, 34, 42, 0.3));
+}
+
+.fhs-top { top: -7px; }
+.fhs-bot { bottom: -7px; }
+
+.fan-handle-tassel {
+  position: absolute;
+  top: 52%;
+  width: 16px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px rgba(24, 34, 42, 0.28));
+}
+
+.fht-l { left: -8px; }
+.fht-r { right: -8px; }
 
 [data-frame-style="none"] .handle-crest {
   border-width: 1px;
@@ -1613,6 +1739,19 @@ body {
   .banner-corner { width: 44px; height: 29px; }
   .corner-tl { top: -8px; left: -8px; }
   .corner-tr { top: -8px; right: -8px; }
+
+  .fan-crown-top { top: -19px; width: 168px; height: 42px; }
+  .fan-crown-bottom { display: none; }
+  .fan-corner-top { top: -9px; width: 62px; height: 92px; }
+  .fct-l { left: -9px; }
+  .fct-r { right: -9px; }
+  .fan-corner-bot { bottom: -9px; width: 52px; height: 52px; }
+  .fcb-l { left: -9px; }
+  .fcb-r { right: -9px; }
+
+  [data-frame-style="fan"] .avatar-ornament-wrap {
+    margin-bottom: 14px;
+  }
 
   .cover-meta {
     display: none;

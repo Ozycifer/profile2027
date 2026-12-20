@@ -1,6 +1,6 @@
-// Bộ 4 kiểu khung SVG tự động ăn màu theo theme-auto.js / frameColor
-// Chọn trong config.js: frameStyle: "moon" | "wave" | "ribbon" | "floral" | "none"
-// Mẹo xem thử nhanh không cần sửa file: thêm ?frame=ribbon (hoặc moon, wave, floral, none) vào cuối URL
+// Bộ 5 kiểu khung SVG tự động ăn màu theo theme-auto.js / frameColor
+// Chọn trong config.js: frameStyle: "fan" | "moon" | "wave" | "ribbon" | "floral" | "none"
+// Mẹo xem thử nhanh không cần sửa file: thêm ?frame=fan (hoặc moon, wave, ribbon, floral, none) vào cuối URL
 (() => {
   const FRAMES = {
     // 1. Trăng khuyết, sao 4 cánh, hoa 5 cánh & nhánh lá phát sáng
@@ -401,6 +401,165 @@
           <circle class="af-sheen" cx="80" cy="80" r="70" pathLength="100" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="15 85" />
         </svg>`,
       handle: ""
+    },
+
+    // 6. Cổ phong quạt xếp, hoa văn cuộn mạ ánh kim, hạt ngọc & tua rua
+    fan: {
+      defs: `
+        <linearGradient id="fa-metal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="28%" style="stop-color: var(--ribbon-light)" />
+          <stop offset="72%" style="stop-color: var(--ribbon-mid)" />
+          <stop offset="100%" style="stop-color: var(--ribbon-deep)" />
+        </linearGradient>
+        <linearGradient id="fa-fan-paper" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color: var(--ribbon-light)" />
+          <stop offset="65%" style="stop-color: var(--ribbon-mid)" />
+          <stop offset="100%" style="stop-color: var(--ribbon-deep)" />
+        </linearGradient>
+        <linearGradient id="fa-tassel-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color: var(--ribbon-jewel)" />
+          <stop offset="55%" style="stop-color: var(--ribbon-deep)" />
+          <stop offset="100%" style="stop-color: var(--ribbon-stroke)" />
+        </linearGradient>
+        <radialGradient id="fa-gem-grad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="35%" style="stop-color: var(--ribbon-jewel)" />
+          <stop offset="100%" style="stop-color: var(--ribbon-stroke)" />
+        </radialGradient>
+
+        <!-- Open East Asian folding fan with radial ribs & centered gem pivot -->
+        <g id="fa-folding-fan">
+          <path d="M-28,0 A29,29 0 0,1 28,0 L0,11 Z" fill="url(#fa-fan-paper)" stroke="var(--ribbon-stroke)" stroke-width="1.15" stroke-linejoin="round" />
+          <path d="M-24.5,-1 A25.5,25.5 0 0,1 24.5,-1" fill="none" stroke="var(--ribbon-light)" stroke-width="1" opacity="0.9" />
+          <g stroke="var(--ribbon-stroke)" stroke-width="0.65" opacity="0.78">
+            <line x1="0" y1="10" x2="-22" y2="-8" />
+            <line x1="0" y1="10" x2="-15" y2="-15.5" />
+            <line x1="0" y1="10" x2="-7.5" y2="-19.5" />
+            <line x1="0" y1="10" x2="0" y2="-21" />
+            <line x1="0" y1="10" x2="7.5" y2="-19.5" />
+            <line x1="0" y1="10" x2="15" y2="-15.5" />
+            <line x1="0" y1="10" x2="22" y2="-8" />
+          </g>
+          <path d="M-28,0 A29,29 0 0,1 28,0" fill="none" stroke="url(#fa-metal-grad)" stroke-width="1.8" stroke-linecap="round" />
+          <polygon points="0,4.5 5,10 0,15.5 -5,10" fill="url(#fa-metal-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.85" />
+          <circle cx="0" cy="10" r="2.7" fill="url(#fa-gem-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.55" />
+        </g>
+
+        <!-- Ornate antique filigree scroll extending rightward -->
+        <g id="fa-scroll-r">
+          <path d="M0,0 C8,-6 18,-8 26,-3 C32,1 30,9 23,9 C18,9 16,4 20,2 C23,1 26,3 25,6"
+            fill="none" stroke="var(--ribbon-stroke)" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M0,0 C8,-6 18,-8 26,-3 C32,1 30,9 23,9 C18,9 16,4 20,2 C23,1 26,3 25,6"
+            fill="none" stroke="url(#fa-metal-grad)" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M26,-3 C34,-6 43,-3 48,2 C51,5 48,9 44,8"
+            fill="none" stroke="var(--ribbon-stroke)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M26,-3 C34,-6 43,-3 48,2 C51,5 48,9 44,8"
+            fill="none" stroke="url(#fa-metal-grad)" stroke-width="1.35" stroke-linecap="round" />
+          <circle cx="14" cy="-3" r="1.4" fill="var(--ribbon-pearl)" stroke="var(--ribbon-stroke)" stroke-width="0.5" />
+        </g>
+
+        <!-- Hanging silk tassel with bead chain (origin at top tie point 0,0) -->
+        <g id="fa-tassel">
+          <line x1="0" y1="0" x2="0" y2="11" stroke="var(--ribbon-stroke)" stroke-width="1.35" />
+          <line x1="0" y1="0" x2="0" y2="11" stroke="var(--ribbon-light)" stroke-width="0.7" />
+          <circle cx="0" cy="4.5" r="1.7" fill="url(#fa-metal-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.55" />
+          <circle cx="0" cy="9.5" r="2.2" fill="url(#fa-gem-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.6" />
+          <path d="M-2.2,12 L2.2,12 L4.4,32 C2.2,33.4 0.8,33.6 0,33.6 C-0.8,33.6 -2.2,33.4 -4.4,32 Z"
+            fill="url(#fa-tassel-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.7" stroke-linejoin="round" />
+          <line x1="-1.3" y1="14" x2="-2.2" y2="31.5" stroke="var(--ribbon-light)" stroke-width="0.55" opacity="0.7" />
+          <line x1="0" y1="14" x2="0" y2="32.5" stroke="var(--ribbon-light)" stroke-width="0.6" opacity="0.85" />
+          <line x1="1.3" y1="14" x2="2.2" y2="31.5" stroke="var(--ribbon-light)" stroke-width="0.55" opacity="0.7" />
+          <rect x="-2.6" y="11" width="5.2" height="2.4" rx="1" fill="url(#fa-metal-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.55" />
+        </g>
+
+        <!-- Baroque bottom corner scroll bracket -->
+        <g id="fa-corner-scroll">
+          <path d="M6,58 C6,42 10,24 22,15 C34,7 50,7 66,7" fill="none" stroke="var(--ribbon-stroke)" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M6,58 C6,42 10,24 22,15 C34,7 50,7 66,7" fill="none" stroke="url(#fa-metal-grad)" stroke-width="2" stroke-linecap="round" />
+          <path d="M12,48 C18,46 25,40 24,32 C23,26 16,24 14,29 C12,33 16,37 19,35" fill="none" stroke="var(--ribbon-stroke)" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M12,48 C18,46 25,40 24,32 C23,26 16,24 14,29 C12,33 16,37 19,35" fill="none" stroke="url(#fa-metal-grad)" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M48,11 C46,18 40,24 32,23 C27,22 25,16 30,14 C33,13 37,16 35,19" fill="none" stroke="var(--ribbon-stroke)" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M48,11 C46,18 40,24 32,23 C27,22 25,16 30,14 C33,13 37,16 35,19" fill="none" stroke="url(#fa-metal-grad)" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="19" cy="19" r="3.4" fill="url(#fa-gem-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.7" />
+          <circle cx="38" cy="11" r="1.4" fill="var(--ribbon-pearl)" stroke="var(--ribbon-stroke)" stroke-width="0.45" />
+          <circle cx="11" cy="39" r="1.4" fill="var(--ribbon-pearl)" stroke="var(--ribbon-stroke)" stroke-width="0.45" />
+        </g>`,
+      banner: `
+        <div class="banner-frame-ring ring-fan" aria-hidden="true"></div>
+        <!-- Top-center open folding fan + symmetrical scroll filigree -->
+        <svg class="fan-crown-top" viewBox="0 0 230 56" aria-hidden="true">
+          <use href="#fa-scroll-r" transform="translate(88, 30) scale(-1.15, 1.15)" />
+          <use href="#fa-scroll-r" transform="translate(142, 30) scale(1.15, 1.15)" />
+          <use href="#fa-folding-fan" transform="translate(115, 29) scale(1.18)" />
+        </svg>
+        <!-- Bottom-center jewel & filigree stud -->
+        <svg class="fan-crown-bottom" viewBox="0 0 150 30" aria-hidden="true">
+          <use href="#fa-scroll-r" transform="translate(69, 15) scale(-0.92, -0.92)" />
+          <use href="#fa-scroll-r" transform="translate(81, 15) scale(0.92, -0.92)" />
+          <polygon points="75,7 81.5,14 75,21 68.5,14" fill="url(#fa-metal-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.9" />
+          <circle cx="75" cy="14" r="3.3" fill="url(#fa-gem-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.6" />
+        </svg>
+        <!-- Top-left corner filigree + layered hanging tassels -->
+        <svg class="fan-corner-top fct-l" viewBox="0 0 88 128" aria-hidden="true">
+          <use href="#fa-corner-scroll" transform="translate(4, 4) scale(0.95)" />
+          <g transform="translate(16, 40) rotate(2)"><use href="#fa-tassel" class="fa-tassel-sway" /></g>
+          <g transform="translate(27, 26) rotate(-4) scale(0.86)"><use href="#fa-tassel" class="fa-tassel-sway af-d1" /></g>
+          <g transform="translate(38, 18) rotate(-8) scale(0.76)"><use href="#fa-tassel" class="fa-tassel-sway af-d2" /></g>
+        </svg>
+        <!-- Top-right corner filigree + layered hanging tassels -->
+        <svg class="fan-corner-top fct-r" viewBox="0 0 88 128" aria-hidden="true">
+          <use href="#fa-corner-scroll" transform="translate(4, 4) scale(0.95)" />
+          <g transform="translate(16, 40) rotate(2)"><use href="#fa-tassel" class="fa-tassel-sway af-d1" /></g>
+          <g transform="translate(27, 26) rotate(-4) scale(0.86)"><use href="#fa-tassel" class="fa-tassel-sway af-d2" /></g>
+          <g transform="translate(38, 18) rotate(-8) scale(0.76)"><use href="#fa-tassel" class="fa-tassel-sway" /></g>
+        </svg>
+        <!-- Bottom-left & bottom-right baroque corner scrolls -->
+        <svg class="fan-corner-bot fcb-l" viewBox="0 0 74 74" aria-hidden="true">
+          <use href="#fa-corner-scroll" transform="translate(4, 4)" />
+        </svg>
+        <svg class="fan-corner-bot fcb-r" viewBox="0 0 74 74" aria-hidden="true">
+          <use href="#fa-corner-scroll" transform="translate(4, 4)" />
+        </svg>`,
+      avatar: `
+        <svg class="avatar-filigree fan-avatar-svg" viewBox="0 0 176 176" aria-hidden="true">
+          <!-- Double beveled antique metallic ring -->
+          <circle cx="88" cy="88" r="74.5" fill="none" stroke="var(--ribbon-stroke)" stroke-width="1.35" />
+          <circle cx="88" cy="88" r="72" fill="none" stroke="url(#fa-metal-grad)" stroke-width="4.2" />
+          <circle cx="88" cy="88" r="69.5" fill="none" stroke="var(--ribbon-stroke)" stroke-width="1" />
+          <circle cx="88" cy="88" r="67" fill="none" stroke="var(--ribbon-light)" stroke-width="0.9" opacity="0.82" />
+          <circle class="af-sheen" cx="88" cy="88" r="72" pathLength="100" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="14 86" opacity="0.9" />
+          <!-- Side filigree bead studs (3h & 9h) -->
+          <polygon points="15.5,83.5 19.5,88 15.5,92.5 11.5,88" fill="url(#fa-metal-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.7" />
+          <circle class="af-sparkle" cx="15.5" cy="88" r="1.8" fill="url(#fa-gem-grad)" />
+          <polygon points="160.5,83.5 164.5,88 160.5,92.5 156.5,88" fill="url(#fa-metal-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.7" />
+          <circle class="af-sparkle af-d2" cx="160.5" cy="88" r="1.8" fill="url(#fa-gem-grad)" />
+          <!-- 12 o'clock miniature folding fan crest + flanking curls -->
+          <use href="#fa-scroll-r" transform="translate(72, 16) scale(-0.7, 0.7)" />
+          <use href="#fa-scroll-r" transform="translate(104, 16) scale(0.7, 0.7)" />
+          <use href="#fa-folding-fan" transform="translate(88, 12) scale(0.84)" />
+          <!-- 6 o'clock filigree curls + gem + gently swaying hanging tassel -->
+          <use href="#fa-scroll-r" transform="translate(82, 160) scale(-0.76, -0.76)" />
+          <use href="#fa-scroll-r" transform="translate(94, 160) scale(0.76, -0.76)" />
+          <g transform="translate(88, 165) scale(0.95)"><use href="#fa-tassel" class="fa-tassel-sway" /></g>
+          <polygon points="88,154 94,160.5 88,167 82,160.5" fill="url(#fa-metal-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.85" />
+          <circle class="af-sparkle af-d1" cx="88" cy="160.5" r="3.2" fill="url(#fa-gem-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.55" />
+        </svg>`,
+      handle: `
+        <svg class="fan-handle-stud fhs-top" viewBox="0 0 26 14" aria-hidden="true">
+          <polygon points="13,2 18,7 13,12 8,7" fill="url(#fa-metal-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.75" />
+          <circle cx="13" cy="7" r="2" fill="url(#fa-gem-grad)" />
+        </svg>
+        <svg class="fan-handle-stud fhs-bot" viewBox="0 0 26 14" aria-hidden="true">
+          <polygon points="13,2 18,7 13,12 8,7" fill="url(#fa-metal-grad)" stroke="var(--ribbon-stroke)" stroke-width="0.75" />
+          <circle cx="13" cy="7" r="2" fill="url(#fa-gem-grad)" />
+        </svg>
+        <svg class="fan-handle-tassel fht-l" viewBox="0 0 18 38" aria-hidden="true">
+          <g transform="translate(9, 2) scale(0.75)"><use href="#fa-tassel" class="fa-tassel-sway" /></g>
+        </svg>
+        <svg class="fan-handle-tassel fht-r" viewBox="0 0 18 38" aria-hidden="true">
+          <g transform="translate(9, 2) scale(0.75)"><use href="#fa-tassel" class="fa-tassel-sway af-d2" /></g>
+        </svg>`
     }
   };
 
